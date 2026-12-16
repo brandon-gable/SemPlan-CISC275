@@ -282,6 +282,10 @@ jobs:
               with:
                   path: "dist/"
 
+            - name: Wait for Pages artifact indexing
+              if: ${{ !cancelled() }}
+              run: sleep 10
+
             - name: Deploy to GitHub Pages
               if: ${{ !cancelled() }}
               id: deployment

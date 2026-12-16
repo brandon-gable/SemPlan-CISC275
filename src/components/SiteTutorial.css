@@ -1,0 +1,145 @@
+.site-tutorial {
+    flex: none;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 18px;
+    padding: 10px clamp(12px, 2vw, 24px) 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.tutorial-header,
+.tutorial-actions,
+.tutorial-navigation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tutorial-header,
+.tutorial-actions {
+    flex-wrap: wrap;
+}
+
+.tutorial-label {
+    margin-inline-end: auto;
+    color: var(--ud-blue-dark);
+    font-weight: 700;
+}
+
+.tutorial-step-count {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.tutorial-progress {
+    display: block;
+    width: 100%;
+    height: 5px;
+    margin: 6px 0 10px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 999px;
+    background: var(--soft-blue);
+    color: var(--ud-blue);
+    accent-color: var(--ud-blue);
+}
+
+.tutorial-progress::-webkit-progress-bar {
+    background: var(--soft-blue);
+}
+
+.tutorial-progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: var(--ud-blue);
+}
+
+.site-tutorial h2 {
+    width: fit-content;
+    margin: 0;
+    color: var(--ink);
+    font-size: calc(21px + var(--font-bump));
+    line-height: 1.25;
+}
+
+.site-tutorial p {
+    margin: 4px 0 10px;
+    color: var(--muted);
+}
+
+.tutorial-navigation {
+    flex-wrap: wrap;
+    margin-inline-start: auto;
+}
+
+.site-tutorial button {
+    min-height: 36px;
+    padding: 5px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.site-tutorial button:hover {
+    background: var(--soft-blue);
+}
+
+.site-tutorial :is(button, h2):focus-visible {
+    outline: 2px solid var(--ud-blue);
+    outline-offset: 2px;
+}
+
+.site-tutorial .tutorial-close {
+    min-width: 36px;
+    padding: 0;
+    border-color: transparent;
+    font-size: calc(22px + var(--font-bump));
+    line-height: 1;
+}
+
+.site-tutorial .tutorial-find {
+    border-color: transparent;
+    background: var(--soft-blue);
+}
+
+.site-tutorial .tutorial-find:hover {
+    border-color: var(--ud-blue);
+}
+
+.site-tutorial .tutorial-next {
+    border-color: transparent;
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.site-tutorial .tutorial-next:hover {
+    background: var(--fill-hover);
+}
+
+.app-shell [data-tutorial-target] {
+    outline: 2px dashed var(--ud-blue);
+    outline-offset: 3px;
+}
+
+.app-shell [data-tutorial-target]:focus {
+    outline-style: solid;
+}
+
+.sidebar [data-tutorial-target] {
+    /* The sidebar clips outlines that extend past its edges. */
+    outline-color: var(--ud-gold);
+    outline-offset: -2px;
+}
+
+@media print {
+    .site-tutorial {
+        display: none;
+    }
+}

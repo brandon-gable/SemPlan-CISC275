@@ -1,0 +1,3295 @@
+/* Theme colors feed the shared component styles. */
+.app-shell {
+    --ud-blue: #00539f;
+    --ud-blue-dark: #003a70;
+    --ud-navy: #002a52;
+    --ud-gold: #ffd200;
+    --ud-gold-deep: #e8a317;
+    --ink: #1c2633;
+    --muted: #5a6778;
+    --line: #d5deea;
+    --surface: #ffffff;
+    --canvas: #f3f6fa;
+    --field: #fff;
+    --soft-blue: #e3ebf5;
+    --soft-gold: #fff4c2;
+    --blue-fill: #00539f;
+    --sidebar-start: #003a70;
+    --sidebar-end: #002a52;
+    --accent-ink: #002a52;
+    --accent-hover: #ffdc33;
+    --panel-bg: #003a70;
+    --fill-hover: #003a70;
+    --backdrop-primary: rgb(0 83 159 / 16%);
+    --backdrop-accent: rgb(255 210 0 / 16%);
+    --backdrop-base: rgb(0 83 159 / 13%);
+    --font-bump: 0px;
+    color-scheme: light;
+    font-size: calc(16px + var(--font-bump));
+}
+
+.app-shell.is-large-font {
+    --font-bump: 3px;
+}
+
+.app-shell.theme-black-white {
+    --ud-blue: #303030;
+    --ud-blue-dark: #242424;
+    --ud-navy: #171717;
+    --ud-gold: #d1d1d1;
+    --ud-gold-deep: #565656;
+    --ink: #202020;
+    --muted: #626262;
+    --line: #d2d2d2;
+    --surface: #fff;
+    --canvas: #f4f4f4;
+    --field: #fff;
+    --soft-blue: #ececec;
+    --soft-gold: #e8e8e8;
+    --blue-fill: #303030;
+    --sidebar-start: #303030;
+    --sidebar-end: #111;
+    --accent-ink: #171717;
+    --accent-hover: #e5e5e5;
+    --panel-bg: #303030;
+    --fill-hover: #505050;
+    --backdrop-primary: rgb(0 0 0 / 5%);
+    --backdrop-accent: rgb(0 0 0 / 3%);
+    --backdrop-base: rgb(0 0 0 / 2%);
+}
+
+.app-shell.theme-red {
+    --ud-blue: #ae1c0c;
+    --ud-blue-dark: #8c190c;
+    --ud-navy: #571c15;
+    --ud-gold: #ff6454;
+    --ud-gold-deep: #b72b1c;
+    --ink: #35211e;
+    --muted: #745c57;
+    --line: #e8cbc5;
+    --surface: #fff;
+    --canvas: #fff5f2;
+    --field: #fff;
+    --soft-blue: #ffe9e4;
+    --soft-gold: #ffe0d9;
+    --blue-fill: #ae1c0c;
+    --sidebar-start: #8c190c;
+    --sidebar-end: #4c120b;
+    --accent-ink: #38100a;
+    --accent-hover: #ff8477;
+    --panel-bg: #8c190c;
+    --fill-hover: #cb2c1a;
+    --backdrop-primary: rgb(174 28 12 / 10%);
+    --backdrop-accent: rgb(255 100 84 / 12%);
+    --backdrop-base: rgb(174 28 12 / 5%);
+}
+
+.app-shell.theme-green {
+    --ud-blue: #146c0c;
+    --ud-blue-dark: #105b0b;
+    --ud-navy: #214f1a;
+    --ud-gold: #62d838;
+    --ud-gold-deep: #237b13;
+    --ink: #243321;
+    --muted: #5b7057;
+    --line: #c9dfc4;
+    --surface: #fff;
+    --canvas: #f3faf1;
+    --field: #fff;
+    --soft-blue: #e5f5df;
+    --soft-gold: #dff5d3;
+    --blue-fill: #146c0c;
+    --sidebar-start: #105b0b;
+    --sidebar-end: #133c0f;
+    --accent-ink: #17380d;
+    --accent-hover: #83e663;
+    --panel-bg: #105b0b;
+    --fill-hover: #208b15;
+    --backdrop-primary: rgb(20 108 12 / 10%);
+    --backdrop-accent: rgb(98 216 56 / 12%);
+    --backdrop-base: rgb(20 108 12 / 5%);
+}
+
+.app-shell.theme-kuromi {
+    --ud-blue: #70409b;
+    --ud-blue-dark: #512879;
+    --ud-navy: #2b1638;
+    --ud-gold: #f3a4cc;
+    --ud-gold-deep: #d96da8;
+    --ink: #2b1b31;
+    --muted: #745c78;
+    --line: #e4cce6;
+    --surface: #fff9ff;
+    --canvas: #f8edf9;
+    --field: #fff;
+    --soft-blue: #f0e0f5;
+    --soft-gold: #ffe0f0;
+    --blue-fill: #70409b;
+    --sidebar-start: #5d2e82;
+    --sidebar-end: #281331;
+    --accent-ink: #2b1638;
+    --accent-hover: #f7b8d9;
+    --panel-bg: #5d2e82;
+    --fill-hover: #8751aa;
+    --backdrop-primary: rgb(112 64 155 / 15%);
+    --backdrop-accent: rgb(243 164 204 / 18%);
+    --backdrop-base: rgb(112 64 155 / 5%);
+}
+
+.app-shell.theme-hello-kitty {
+    --ud-blue: #c9364f;
+    --ud-blue-dark: #8f2034;
+    --ud-navy: #5a1e2b;
+    --ud-gold: #f2a6b7;
+    --ud-gold-deep: #d85b73;
+    --ink: #40252a;
+    --muted: #7d5b62;
+    --line: #efd0d5;
+    --surface: #fffdf9;
+    --canvas: #fff3f1;
+    --field: #fff;
+    --soft-blue: #f9e2e5;
+    --soft-gold: #ffe7df;
+    --blue-fill: #c9364f;
+    --sidebar-start: #bd2e47;
+    --sidebar-end: #6e1a2b;
+    --accent-ink: #5a1e2b;
+    --accent-hover: #ffb7c3;
+    --panel-bg: #bd2e47;
+    --fill-hover: #dc526a;
+    --backdrop-primary: rgb(201 54 79 / 14%);
+    --backdrop-accent: rgb(242 166 183 / 18%);
+    --backdrop-base: rgb(201 54 79 / 5%);
+}
+
+.app-shell.theme-ud.is-dark {
+    --ud-blue: #84c6ff;
+    --ud-blue-dark: #a9d7ff;
+    --ud-navy: #d8ebff;
+    --ink: #edf3fb;
+    --muted: #b9c9dc;
+    --line: #52637a;
+    --surface: #1f2a3a;
+    --canvas: #111a27;
+    --field: #172232;
+    --soft-blue: #2a3e58;
+    --soft-gold: #514723;
+    --blue-fill: #155b9d;
+    --sidebar-start: #102c49;
+    --sidebar-end: #0a1d32;
+    --accent-ink: #102235;
+    --panel-bg: #142d4a;
+    --fill-hover: #246ea9;
+    --backdrop-primary: rgb(49 111 169 / 20%);
+    --backdrop-accent: rgb(180 140 0 / 10%);
+    --backdrop-base: transparent;
+}
+
+.app-shell.theme-black-white.is-dark {
+    --ud-blue: #e6e6e6;
+    --ud-blue-dark: #f2f2f2;
+    --ud-navy: #fff;
+    --ud-gold: #c8c8c8;
+    --ud-gold-deep: #ededed;
+    --ink: #f0f0f0;
+    --muted: #c2c2c2;
+    --line: #585858;
+    --surface: #252525;
+    --canvas: #111;
+    --field: #1b1b1b;
+    --soft-blue: #373737;
+    --soft-gold: #3e3e3e;
+    --blue-fill: #464646;
+    --sidebar-start: #1a1a1a;
+    --sidebar-end: #080808;
+    --accent-ink: #111;
+    --accent-hover: #e0e0e0;
+    --panel-bg: #333;
+    --fill-hover: #626262;
+    --backdrop-primary: rgb(255 255 255 / 5%);
+    --backdrop-accent: rgb(255 255 255 / 3%);
+    --backdrop-base: transparent;
+}
+
+.app-shell.theme-red.is-dark {
+    --ud-blue: #ff9385;
+    --ud-blue-dark: #ffb2a8;
+    --ud-navy: #ffd2cb;
+    --ud-gold: #ff7363;
+    --ud-gold-deep: #ffa99d;
+    --ink: #fae9e6;
+    --muted: #d9b7b1;
+    --line: #6d453e;
+    --surface: #30201d;
+    --canvas: #1e1210;
+    --field: #251815;
+    --soft-blue: #4b2a25;
+    --soft-gold: #553129;
+    --blue-fill: #a52b1c;
+    --sidebar-start: #45170f;
+    --sidebar-end: #250e0a;
+    --accent-ink: #2b0e09;
+    --accent-hover: #ff9488;
+    --panel-bg: #562018;
+    --fill-hover: #c13b29;
+    --backdrop-primary: rgb(255 115 99 / 10%);
+    --backdrop-accent: rgb(255 115 99 / 6%);
+    --backdrop-base: transparent;
+}
+
+.app-shell.theme-green.is-dark {
+    --ud-blue: #8be875;
+    --ud-blue-dark: #b0f29f;
+    --ud-navy: #d3f6ca;
+    --ud-gold: #70db4b;
+    --ud-gold-deep: #a1ed87;
+    --ink: #e9f7e6;
+    --muted: #bbd5b4;
+    --line: #476445;
+    --surface: #20301e;
+    --canvas: #101c10;
+    --field: #182718;
+    --soft-blue: #2b4828;
+    --soft-gold: #31502a;
+    --blue-fill: #26751f;
+    --sidebar-start: #214c1b;
+    --sidebar-end: #102c0e;
+    --accent-ink: #15340d;
+    --accent-hover: #95ed79;
+    --panel-bg: #275122;
+    --fill-hover: #338d28;
+    --backdrop-primary: rgb(112 219 75 / 10%);
+    --backdrop-accent: rgb(112 219 75 / 6%);
+    --backdrop-base: transparent;
+}
+
+.app-shell.theme-kuromi.is-dark {
+    --ud-blue: #d4a5f5;
+    --ud-blue-dark: #edc9ff;
+    --ud-navy: #ffe3f4;
+    --ud-gold: #ff91c8;
+    --ud-gold-deep: #ffb4d9;
+    --ink: #f8eaf8;
+    --muted: #cfb7d1;
+    --line: #60476b;
+    --surface: #2c2034;
+    --canvas: #17121d;
+    --field: #221927;
+    --soft-blue: #4a3157;
+    --soft-gold: #5a2d4a;
+    --blue-fill: #714095;
+    --sidebar-start: #351642;
+    --sidebar-end: #130a19;
+    --accent-ink: #1b0b22;
+    --accent-hover: #f59ac8;
+    --panel-bg: #432052;
+    --fill-hover: #8952aa;
+    --backdrop-primary: rgb(212 165 245 / 14%);
+    --backdrop-accent: rgb(255 145 200 / 12%);
+    --backdrop-base: transparent;
+}
+
+.app-shell.theme-hello-kitty.is-dark {
+    --ud-blue: #ff9aab;
+    --ud-blue-dark: #ffc1ca;
+    --ud-navy: #ffe2e6;
+    --ud-gold: #ff889c;
+    --ud-gold-deep: #ffb0bb;
+    --ink: #fff0f0;
+    --muted: #d8b8bd;
+    --line: #70404b;
+    --surface: #342128;
+    --canvas: #1b1116;
+    --field: #27191f;
+    --soft-blue: #512b35;
+    --soft-gold: #5b3036;
+    --blue-fill: #a83249;
+    --sidebar-start: #681b2c;
+    --sidebar-end: #2d0c16;
+    --accent-ink: #2d0c16;
+    --accent-hover: #ff9eae;
+    --panel-bg: #762538;
+    --fill-hover: #c2445b;
+    --backdrop-primary: rgb(255 154 171 / 12%);
+    --backdrop-accent: rgb(255 136 156 / 10%);
+    --backdrop-base: transparent;
+}
+
+.app-shell.is-dark {
+    color-scheme: dark;
+}
+
+/* Subtle theme-matched glows stay fixed while content scrolls. */
+/* Scrollbars are thin and faint, so they don't clutter the page, but always
+   visible, so it's clear when there's more below (say, later weeks on the
+   calendar). They darken when you point at or tab into the area that
+   scrolls. Touch screens keep their own overlay scrollbars. */
+@media (hover: hover) {
+    .app-shell,
+    .app-shell * {
+        scrollbar-color: color-mix(in srgb, var(--muted) 30%, transparent)
+            transparent;
+        scrollbar-width: thin;
+    }
+
+    .app-shell :is(:hover, :focus-within) {
+        scrollbar-color: color-mix(in srgb, var(--muted) 65%, transparent)
+            transparent;
+    }
+}
+
+.app-shell {
+    display: flex;
+    /* Exactly one screen tall: pages fit inside it rather than scrolling. */
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--canvas);
+    background-image:
+        radial-gradient(
+            ellipse 55% 45% at 100% 0%,
+            var(--backdrop-primary),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 45% 40% at 35% 100%,
+            var(--backdrop-accent),
+            transparent 70%
+        ),
+        linear-gradient(170deg, var(--backdrop-base), transparent);
+    background-attachment: fixed;
+}
+
+/* Kuromi's black, purple, pink, and skull-and-bow motifs stay decorative and
+   repeat softly behind the page without competing with readable panels. */
+.app-shell.theme-kuromi {
+    background-image:
+        radial-gradient(
+            ellipse 55% 45% at 100% 0%,
+            var(--backdrop-primary),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 45% 40% at 35% 100%,
+            var(--backdrop-accent),
+            transparent 70%
+        ),
+        url("./assets/kuromi-pattern-light.png"),
+        linear-gradient(170deg, var(--backdrop-base), transparent);
+    background-size:
+        auto,
+        auto,
+        520px 520px,
+        auto;
+}
+
+.app-shell.theme-kuromi.is-dark {
+    background-image:
+        radial-gradient(
+            ellipse 55% 45% at 100% 0%,
+            var(--backdrop-primary),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 45% 40% at 35% 100%,
+            var(--backdrop-accent),
+            transparent 70%
+        ),
+        url("./assets/kuromi-pattern-dark.png"),
+        linear-gradient(170deg, var(--backdrop-base), transparent);
+    background-size:
+        auto,
+        auto,
+        520px 520px,
+        auto;
+}
+
+.app-shell.theme-hello-kitty {
+    background-image:
+        radial-gradient(
+            ellipse 55% 45% at 100% 0%,
+            var(--backdrop-primary),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 45% 40% at 35% 100%,
+            var(--backdrop-accent),
+            transparent 70%
+        ),
+        url("./assets/hellokitty-pattern-light.png"),
+        linear-gradient(170deg, var(--backdrop-base), transparent);
+    background-size:
+        auto,
+        auto,
+        520px 520px,
+        auto;
+}
+
+.app-shell.theme-hello-kitty.is-dark {
+    background-image:
+        radial-gradient(
+            ellipse 55% 45% at 100% 0%,
+            var(--backdrop-primary),
+            transparent 70%
+        ),
+        radial-gradient(
+            ellipse 45% 40% at 35% 100%,
+            var(--backdrop-accent),
+            transparent 70%
+        ),
+        url("./assets/hellokitty-pattern-dark.png"),
+        linear-gradient(170deg, var(--backdrop-base), transparent);
+    background-size:
+        auto,
+        auto,
+        520px 520px,
+        auto;
+}
+
+/* Keep headings and controls readable over the artwork while allowing the
+   larger, more widely spaced Kuromi tile to remain visible underneath. */
+.app-shell.theme-kuromi .main-content {
+    background-color: rgb(248 237 249 / 74%);
+}
+
+.app-shell.theme-kuromi.is-dark .main-content {
+    background-color: rgb(23 18 29 / 82%);
+}
+
+.app-shell.theme-hello-kitty .main-content {
+    background-color: rgb(255 243 241 / 74%);
+}
+
+.app-shell.theme-hello-kitty.is-dark .main-content {
+    background-color: rgb(27 17 22 / 82%);
+}
+
+.app-shell.is-dark .main-content::before {
+    opacity: 0.12;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 208px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 14px 12px 24px;
+    border-right: 4px solid var(--ud-gold);
+    background: linear-gradient(
+        180deg,
+        var(--sidebar-start) 0%,
+        var(--sidebar-end) 100%
+    );
+    color: #fff;
+    transition: flex-basis 180ms ease;
+}
+
+.sidebar-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgb(255 255 255 / 14%);
+}
+
+.brand {
+    display: block;
+    flex: 0 1 138px;
+    min-width: 0;
+    padding: 4px;
+    border-radius: 6px;
+    background: var(--field);
+    filter: drop-shadow(0 3px 6px rgb(0 0 0 / 35%));
+    transition: transform 140ms ease;
+}
+
+/* The logo is a link home. */
+.brand:hover {
+    transform: translateY(-1px);
+}
+
+.brand:focus-visible {
+    outline: 3px solid var(--ud-gold);
+    outline-offset: 3px;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sidebar-toggle {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 30%);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ud-gold);
+    cursor: pointer;
+    font-size: calc(22px + var(--font-bump));
+    line-height: 26px;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.sidebar-toggle:hover {
+    background: var(--ud-gold);
+    color: var(--accent-ink);
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: rgb(255 255 255 / 78%);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: calc(17px + var(--font-bump));
+    letter-spacing: 0.01em;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        padding-left 160ms ease;
+}
+
+/* Gold rail that grows in from the left edge on hover. */
+.nav-link::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 4px;
+    height: 0;
+    border-radius: 0 3px 3px 0;
+    background: var(--ud-gold);
+    content: "";
+    transform: translateY(-50%);
+    transition: height 180ms ease;
+}
+
+.nav-link:hover {
+    padding-left: 20px;
+    background: rgb(255 255 255 / 8%);
+    color: #fff;
+}
+
+.nav-link:hover::before {
+    height: 60%;
+}
+
+.nav-link.active {
+    background: var(--ud-gold);
+    color: var(--accent-ink);
+    font-weight: 700;
+}
+
+.nav-link.active::before {
+    display: none;
+}
+
+.nav-link.active:hover {
+    padding-left: 14px;
+    background: var(--accent-hover);
+}
+
+.nav-icon {
+    display: none;
+    font-size: calc(22px + var(--font-bump));
+    line-height: 1;
+}
+
+.is-collapsed .sidebar {
+    flex-basis: 64px;
+    padding-inline: 8px;
+}
+
+.is-collapsed .sidebar-top {
+    flex-direction: column;
+    align-items: center;
+}
+
+.is-collapsed .nav-link,
+.is-collapsed .nav-link:hover,
+.is-collapsed .nav-link.active:hover {
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.is-collapsed .nav-label {
+    display: none;
+}
+
+.is-collapsed .nav-icon {
+    display: block;
+}
+
+/* ---------- Main ---------- */
+
+.main-content {
+    position: relative;
+    /* Keeps the background pattern's negative z-index inside the main area. */
+    isolation: isolate;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    /* Only a screen too small for a page's fixed parts scrolls here. */
+    overflow-y: auto;
+    padding: clamp(12px, 3vh, 28px) 32px;
+    color: var(--ink);
+}
+
+/* ---------- Fit to screen ----------
+   Each page is a column: its header and toolbars keep their size, and its
+   main area takes the height left over, scrolling inside itself if needed.
+   The min-heights stop that area being squeezed to nothing on short
+   screens; past that point the page scrolls as a whole. */
+
+.main-content > section {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    /* Pages centered with auto margins would otherwise shrink to fit. */
+    width: 100%;
+    min-height: 0;
+}
+
+.main-content > section > * {
+    flex: none;
+}
+
+/* Home's courses and tasks are as tall as their content. When both can't
+   fit, the course list gives up most of the space, so today's tasks stay
+   readable. */
+.home-page .courses-section,
+.home-page .todo-section {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 140px;
+}
+
+/* Enough for the heading and one full row of course cards. */
+.home-page .courses-section {
+    flex-shrink: 3;
+    min-height: 170px;
+}
+
+.home-page .todo-section {
+    min-height: 150px;
+}
+
+/* Courses and today's tasks share the height left under the week. */
+.home-page .home-columns {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    /* Both sections' minimum heights. */
+    min-height: 320px;
+}
+
+/* On wide screens they sit side by side, so the task list gets the full
+   height instead of whatever the courses leave. */
+@media (min-width: 1100px) {
+    .home-page .home-columns.has-tasks {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 24px;
+        /* Room for a few tasks and a row and a half of courses; on a short
+           screen the page scrolls rather than squeezing them. */
+        min-height: 440px;
+    }
+
+    .home-columns.has-tasks .courses-section,
+    .home-columns.has-tasks .todo-section {
+        min-height: 0;
+    }
+}
+
+.home-page .course-grid,
+.home-page .todo-table-wrap {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.home-page .course-grid {
+    align-content: start;
+    /* Rows keep their cards' height and scroll, rather than squashing. */
+    grid-auto-rows: max-content;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 14px;
+    margin: 0;
+    /* Room for the cards' hover lift and shadow inside the scroll area. */
+    padding: 4px 4px 8px;
+}
+
+.home-page .course-card {
+    min-height: 0;
+    padding: 12px 16px;
+}
+
+.home-page .course-card h3 {
+    font-size: calc(21px + var(--font-bump));
+}
+
+.home-page .course-card p {
+    font-size: calc(16px + var(--font-bump));
+}
+
+.home-page .course-card p + p {
+    font-size: calc(14px + var(--font-bump));
+}
+
+.home-page .course-card button {
+    margin-top: 8px;
+    padding: 5px 12px;
+    font-size: calc(14px + var(--font-bump));
+}
+
+.home-page .empty-message {
+    margin: 0;
+}
+
+.todo-table thead th {
+    position: sticky;
+    top: 0;
+}
+
+.task-view-page .task-panel {
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 260px;
+    overflow-y: auto;
+}
+
+.planning-notes-page .notes-notebook,
+.planning-notes-page .notes-empty-state {
+    flex: 1 1 0;
+    min-height: 200px;
+}
+
+.planning-notes-page .notes-notebook {
+    align-content: start;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+/* UD gets the Blue Hens pattern; the other palettes get quiet stationery
+   patterns drawn in their own colors, so dark mode follows automatically. */
+.main-content::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("./assets/background-pattern.png") 0 0 / 380px 300px repeat;
+    content: "";
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+/* Red: a sparse dot grid. */
+.theme-red .main-content::before {
+    background: radial-gradient(var(--ud-blue) 1.5px, transparent 2px) 0 0 /
+        28px 28px;
+    opacity: 0.22;
+}
+
+/* Green: graph paper, with a stronger line every fifth square. */
+.theme-green .main-content::before {
+    background:
+        linear-gradient(var(--ud-blue) 1px, transparent 1px) 0 0 / 120px 120px,
+        linear-gradient(90deg, var(--ud-blue) 1px, transparent 1px) 0 0 / 120px
+            120px,
+        linear-gradient(
+                color-mix(in srgb, var(--ud-blue) 45%, transparent) 1px,
+                transparent 1px
+            )
+            0 0 / 24px 24px,
+        linear-gradient(
+                90deg,
+                color-mix(in srgb, var(--ud-blue) 45%, transparent) 1px,
+                transparent 1px
+            )
+            0 0 / 24px 24px;
+    opacity: 0.14;
+}
+
+/* Black & White: notebook ruled lines with a margin rule. */
+.theme-black-white .main-content::before {
+    background:
+        linear-gradient(
+                90deg,
+                transparent 15px,
+                var(--ud-gold-deep) 15px 16px,
+                transparent 16px
+            )
+            0 0 / 100% 100% no-repeat,
+        linear-gradient(transparent 31px, var(--ud-blue) 31px) 0 0 / 100% 32px;
+    opacity: 0.12;
+}
+
+/* Kuromi replaces the default Blue Hens mascot overlay with the matching
+   purple, pink, and black decorative pattern. */
+.theme-kuromi .main-content::before {
+    background: none;
+    opacity: 0;
+}
+
+.theme-kuromi.is-dark .main-content::before {
+    background: none;
+    opacity: 0;
+}
+
+.theme-hello-kitty .main-content::before,
+.theme-hello-kitty.is-dark .main-content::before {
+    background: none;
+    opacity: 0;
+}
+
+.theme-red.is-dark .main-content::before {
+    opacity: 0.18;
+}
+
+.theme-green.is-dark .main-content::before,
+.theme-black-white.is-dark .main-content::before {
+    opacity: 0.1;
+}
+
+.home-header,
+.page-header {
+    margin-bottom: clamp(10px, 2.5vh, 26px);
+}
+
+.home-header h1,
+.page-header h1 {
+    display: inline-block;
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 4px solid var(--ud-gold);
+    color: var(--ud-blue);
+    font-size: clamp(
+        calc(26px + var(--font-bump)),
+        calc(min(4vw, 5vh) + var(--font-bump)),
+        calc(44px + var(--font-bump))
+    );
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.home-header p {
+    margin: clamp(4px, 1vh, 10px) 0 0;
+    color: var(--muted);
+    font-size: calc(19px + var(--font-bump));
+}
+
+.course-toolbar {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) auto;
+    align-items: end;
+    gap: 24px;
+    margin: 0 0 clamp(8px, 2vh, 18px);
+    padding: clamp(10px, 1.6vh, 16px) 20px clamp(12px, 2vh, 20px);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+/* Home has only the semester picker, so it sits on one compact row. */
+.course-toolbar.home-course-toolbar {
+    align-self: flex-start;
+    grid-template-columns: auto;
+    padding-block: 10px;
+}
+
+.home-course-toolbar .semester-with-add {
+    align-items: center;
+}
+
+.course-toolbar.home-course-toolbar label {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Students' Classic / Focus switch sits beside the semester picker. */
+.course-toolbar.home-course-toolbar:has(.home-layout-toggle) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+}
+
+.home-layout-toggle {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.home-layout-toggle button {
+    padding: 6px 14px;
+    border: 0;
+    background: var(--surface);
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.home-layout-toggle button + button {
+    border-left: 1px solid var(--line);
+}
+
+.home-layout-toggle button:hover {
+    background: var(--soft-blue);
+}
+
+.home-layout-toggle button[aria-pressed="true"] {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+/* ---------- Home, Focus layout: to-dos get the page ---------- */
+
+.home-page .home-focus {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 24px;
+    min-height: 320px;
+}
+
+.home-page .home-focus .todo-section {
+    min-height: 0;
+}
+
+.home-focus .todo-section h2,
+.home-focus-side h2 {
+    margin-top: 0;
+    font-size: calc(20px + var(--font-bump));
+}
+
+.home-focus .todo-section h2 {
+    font-size: calc(24px + var(--font-bump));
+}
+
+/* The list runs to the bottom of the page and scrolls inside. */
+.home-page .home-focus .todo-table-wrap {
+    flex: 1 1 auto;
+}
+
+.home-focus-side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0 4px 8px 0;
+}
+
+/* The next day of classes, as one small card. */
+.home-next-classes {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ud-gold);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.home-focus-side .home-next-classes h2 {
+    margin: 0;
+}
+
+.home-next-classes-date {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.home-next-classes ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-next-classes li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 10px;
+    padding-left: 8px;
+    border-left: 3px solid var(--course-color, var(--ud-blue));
+}
+
+.home-next-classes strong {
+    color: var(--course-color, var(--ud-blue-dark));
+}
+
+.home-next-classes li span {
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+
+.home-focus-courses h2 {
+    margin-bottom: 2px;
+}
+
+.home-focus-hint {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+    line-height: 1.4;
+}
+
+.home-focus-courses ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-focus-courses button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--course-color, var(--ud-blue));
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.home-focus-courses button:hover {
+    background: var(--soft-blue);
+}
+
+.home-focus-courses strong {
+    color: var(--course-color, var(--ud-blue-dark));
+}
+
+.home-focus-courses span {
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+
+/* Narrow screens stack the sidebar under the list, and the page scrolls. */
+@media (max-width: 1000px) {
+    .home-page .home-focus {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+    }
+
+    .home-page .home-focus .todo-section {
+        min-height: 360px;
+    }
+
+    .home-focus-side {
+        overflow: visible;
+    }
+}
+
+/* On short screens the tagline gives its space to the page's content. */
+@media (max-height: 760px) {
+    .home-header p {
+        display: none;
+    }
+}
+
+.semester-with-add {
+    display: flex;
+    min-width: 0;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+/* On a phone the semester dropdown narrows so it and "+ Add" fit the row. */
+.semester-with-add > label {
+    min-width: 0;
+}
+
+.semester-with-add > label select {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.semester-with-add .add-semester {
+    height: 38px;
+    flex: none;
+    padding: 2px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.semester-with-add .add-semester:hover {
+    border-color: var(--ud-blue);
+}
+
+.task-form .semester-with-add label {
+    flex: 1;
+}
+
+.task-form .semester-with-add .add-semester {
+    height: 42px;
+}
+
+.add-semester-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+}
+
+.course-toolbar label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.course-toolbar select,
+.create-course {
+    height: 38px;
+    border: 1px solid var(--line);
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.course-toolbar select {
+    width: min(100%, 205px);
+    padding: 1px 8px;
+    border-radius: 6px;
+    font-size: calc(16px + var(--font-bump));
+}
+
+.course-toolbar select:focus {
+    border-color: var(--ud-blue);
+}
+
+.create-course {
+    min-width: 165px;
+    padding: 2px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--blue-fill);
+    color: #fff;
+    font-size: calc(16px + var(--font-bump));
+    font-weight: 600;
+}
+
+/* Courses' toolbar buttons sit together on the right: Holidays is setup
+   for the whole semester, so it's the quieter of the two. */
+.course-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.course-holidays-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 2px 16px;
+    border: 1px solid var(--ud-blue);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+    font-weight: 600;
+}
+
+.course-holidays-button:hover {
+    background: var(--soft-blue);
+}
+
+.course-holidays-count {
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--ud-gold);
+    color: var(--ud-navy);
+    font-size: calc(13px + var(--font-bump));
+    font-weight: 700;
+    text-align: center;
+}
+
+.is-dark .course-holidays-button {
+    color: inherit;
+}
+
+.create-course:disabled {
+    background: var(--soft-blue);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.home-week h2,
+.courses-section h2,
+.todo-section h2 {
+    margin: clamp(8px, 2vh, 28px) 0 clamp(6px, 1.4vh, 14px);
+    color: var(--ud-navy);
+    font-size: calc(24px + var(--font-bump));
+    font-weight: 700;
+}
+
+.home-week h2 {
+    margin-bottom: 2px;
+}
+
+.home-week-range {
+    margin: 0 0 clamp(6px, 1.4vh, 14px);
+    color: var(--muted);
+}
+
+/* One column per class day, so a Tue/Thu week fills the row with two. */
+.home-week-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-week-day {
+    padding: clamp(8px, 1.6vh, 14px) 16px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.home-week-day.is-today {
+    border-top-color: var(--ud-gold);
+    background: var(--soft-gold);
+}
+
+.home-week-day h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 8px;
+    margin: 0 0 clamp(4px, 1vh, 10px);
+    color: var(--ud-blue-dark);
+    font-size: calc(16px + var(--font-bump));
+}
+
+.home-week-day h3 span {
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+    font-weight: 500;
+}
+
+.home-week-day ul {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-week-day li {
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+}
+
+.home-week-day .home-week-meeting {
+    padding: 10px;
+    border: 0;
+    border-bottom: 3px solid var(--course-color, var(--ud-blue));
+    border-radius: 0;
+    background: transparent;
+}
+
+.home-week-day .home-week-meeting strong {
+    color: var(--course-color, var(--ud-blue-dark));
+}
+
+.home-week-day li span {
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 0 0 24px;
+}
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 170px;
+    padding: 20px 22px 18px;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease,
+        transform 160ms ease;
+}
+
+.course-card:hover {
+    border-left-color: var(--ud-gold);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 14%);
+    transform: translateY(-2px);
+}
+
+.course-card h3 {
+    margin: 0 0 4px;
+    color: var(--ud-blue);
+    font-size: calc(28px + var(--font-bump));
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.course-card p {
+    margin: 0;
+    font-size: calc(18px + var(--font-bump));
+    line-height: 1.4;
+}
+
+.course-card p + p {
+    color: var(--muted);
+    font-size: calc(15px + var(--font-bump));
+}
+
+.course-card button {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 16px;
+    border: 2px solid var(--ud-blue);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 600;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.course-card button:hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.empty-message {
+    margin: 0 0 28px;
+    padding: 28px;
+    border: 2px dashed var(--line);
+    border-radius: 8px;
+    color: var(--muted);
+}
+
+/* A professor's "Needs attention" list on Home, worked out from their
+   courses and calendar. */
+.attention-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 4px 4px 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.attention-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+    font-size: calc(15px + var(--font-bump));
+    line-height: 1.35;
+}
+
+.attention-list li > span {
+    flex: 1;
+    min-width: 0;
+}
+
+.attention-list strong {
+    color: var(--ud-navy);
+}
+
+.attention-list button {
+    flex: none;
+    padding: 5px 12px;
+    border: 2px solid var(--ud-blue);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+}
+
+.attention-list button:hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+/* "Not started yet: MATH 241, ENGL 110": each course is a link-style
+   button that starts planning it. */
+.attention-list .is-not-started {
+    border-left-color: var(--line);
+    color: var(--muted);
+}
+
+.attention-list .attention-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ud-blue);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.attention-list .attention-link:hover {
+    background: none;
+    color: var(--ud-blue-dark);
+}
+
+.attention-more {
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.attention-more:hover {
+    color: var(--ud-blue-dark);
+    text-decoration: underline;
+}
+
+.attention-clear {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--ud-gold);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+}
+
+.todo-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 42 82 / 8%);
+}
+
+.todo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(17px + var(--font-bump));
+}
+
+.todo-table th,
+.todo-table td {
+    border-bottom: 1px solid var(--line);
+}
+
+.todo-table tbody tr:not(.todo-completed-summary):hover {
+    background: var(--soft-blue);
+}
+
+.todo-table tbody tr:last-child th,
+.todo-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.todo-table thead th {
+    padding: clamp(7px, 1.2vh, 10px) 18px;
+    border-bottom: 3px solid var(--ud-gold);
+    background: var(--blue-fill);
+    color: #fff;
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.todo-table thead th:first-child {
+    width: 24%;
+}
+
+.todo-table thead th:last-child {
+    width: 16%;
+    text-align: right;
+}
+
+.todo-table tbody th {
+    padding: 16px 18px;
+    border-right: 1px solid var(--line);
+    color: var(--ud-blue-dark);
+    font-weight: 700;
+    text-align: left;
+    vertical-align: top;
+}
+
+.todo-table tbody td {
+    padding: clamp(10px, 1.4vh, 14px) 18px;
+}
+
+.todo-day-heading th {
+    padding: 12px 18px 8px;
+    border-top: 2px solid var(--line);
+    background: color-mix(in srgb, var(--soft-blue) 48%, var(--surface));
+    color: var(--ud-blue-dark);
+    font-size: 0.9em;
+    letter-spacing: 0.02em;
+    text-align: left;
+}
+
+.todo-day-heading:first-child th {
+    border-top: 0;
+}
+
+.todo-completed-day-heading th {
+    background: color-mix(in srgb, var(--soft-blue) 24%, var(--surface));
+    color: var(--muted);
+}
+
+.todo-date-cell {
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.9em;
+}
+
+.todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 3px 0;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.todo-item span {
+    transition:
+        color 150ms ease,
+        text-decoration-color 150ms ease;
+}
+
+.todo-item input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 2px 0 0;
+    accent-color: var(--ud-blue);
+}
+
+.todo-item input:checked + span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.todo-completed-summary td {
+    padding: 0;
+    border-top: 2px solid var(--line);
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--soft-blue) 76%, var(--surface)),
+        var(--surface)
+    );
+}
+
+.todo-completed-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px 18px;
+    border: 0;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+}
+
+.todo-completed-toggle:hover {
+    background: var(--soft-blue);
+}
+
+.todo-completed-toggle:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 3px solid color-mix(in srgb, var(--ud-blue) 35%, transparent);
+    outline-offset: -3px;
+}
+
+.todo-completed-chevron {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    color: transparent;
+    font-size: 0;
+    line-height: 0.7;
+    text-align: center;
+}
+
+.todo-completed-chevron::before {
+    content: "▸";
+    color: var(--ud-blue-dark);
+    font-size: 20px;
+}
+
+.todo-completed-toggle[aria-expanded="true"] .todo-completed-chevron::before {
+    content: "▾";
+}
+
+.todo-completed-row {
+    background: color-mix(in srgb, var(--soft-blue) 30%, var(--surface));
+    color: var(--muted);
+}
+
+.todo-older-summary td {
+    border-top-color: color-mix(in srgb, var(--ud-blue) 28%, var(--line));
+}
+
+.todo-older-row {
+    background: color-mix(in srgb, var(--soft-blue) 18%, var(--surface));
+}
+
+.todo-completed-row th {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.todo-completed-row:last-child th,
+.todo-completed-row:last-child td {
+    border-bottom: 0;
+}
+
+.page-header p {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: calc(18px + var(--font-bump));
+}
+
+/* ---------- Planning notes ---------- */
+
+.planning-notes-page {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.notes-header p {
+    max-width: 62ch;
+}
+
+.markdown-guide-header button {
+    min-height: 46px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.markdown-guide-header button:hover {
+    background: var(--soft-blue);
+}
+
+.markdown-guide-header button:focus-visible {
+    outline: 3px solid var(--ud-gold-deep);
+    outline-offset: 3px;
+}
+
+.save-note-button {
+    border: 0;
+    border-radius: 8px;
+    background: var(--blue-fill);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.save-note-button:hover:not(:disabled) {
+    background: var(--ud-blue-dark);
+}
+
+.note-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(100%, 620px);
+    margin: 0 auto 30px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ud-gold);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+.note-editor label {
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.note-editor input,
+.note-editor select,
+.note-editor textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+}
+
+.note-editor input {
+    margin-bottom: 8px;
+}
+
+.note-editor textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.note-markdown-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+
+.note-guide-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.note-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.note-editor-actions button {
+    min-height: 38px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.note-editor-actions button:first-child {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+    color: var(--ud-blue-dark);
+}
+
+.save-note-button:disabled {
+    background: var(--soft-blue);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.notes-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: var(--ud-blue-dark);
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 700;
+}
+
+.notes-new-button {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: var(--soft-blue);
+    color: var(--ud-blue);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: calc(22px + var(--font-bump));
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.notes-new-button:hover {
+    box-shadow: 0 0 0 3px var(--ud-gold-deep);
+    transform: translateY(-2px);
+}
+
+.notes-toolbar-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.notes-toolbar select,
+.note-course select {
+    max-width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+}
+
+.note-course {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    grid-auto-rows: 4px;
+    column-gap: 20px;
+    row-gap: 12px;
+}
+
+.note-card {
+    min-width: 0;
+    align-self: start;
+    padding: 18px 18px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 2px 7px rgb(0 0 0 / 7%);
+}
+
+.note-card > h3 {
+    margin: 0 0 8px;
+    color: var(--ud-navy);
+    font-size: calc(19px + var(--font-bump));
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.note-markdown {
+    color: var(--ink);
+    font-size: calc(16px + var(--font-bump));
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.note-markdown p {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.note-markdown > :not(:first-child) {
+    margin-top: 10px;
+}
+
+.note-markdown :is(h1, h2, h3, h4, h5, h6) {
+    margin-bottom: 4px;
+    color: var(--ud-navy);
+    font-size: 1.15em;
+    line-height: 1.3;
+}
+
+.note-markdown :is(ul, ol) {
+    padding-left: 22px;
+}
+
+.note-markdown li + li {
+    margin-top: 4px;
+}
+
+.note-markdown blockquote {
+    margin-left: 0;
+    padding-left: 12px;
+    border-left: 4px solid var(--ud-gold);
+    color: var(--muted);
+}
+
+.note-markdown a {
+    color: var(--ud-blue);
+}
+
+.note-markdown code {
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: var(--soft-blue);
+    font-size: 0.9em;
+}
+
+.note-markdown pre {
+    overflow-x: auto;
+    padding: 10px;
+    border-radius: 6px;
+    background: var(--soft-blue);
+}
+
+.note-markdown pre code {
+    padding: 0;
+    background: transparent;
+}
+
+.note-markdown img {
+    max-width: 100%;
+    height: auto;
+}
+
+.note-card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 20px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+}
+
+.note-card-actions button {
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+}
+
+.note-card-actions button:hover {
+    background: var(--soft-blue);
+}
+
+.notes-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.notes-empty-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--soft-blue);
+    color: var(--ud-blue);
+    font-size: calc(35px + var(--font-bump));
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.notes-empty-add {
+    width: 100%;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+.notes-empty-add:hover {
+    border-color: var(--ud-gold-deep);
+    background: var(--soft-blue);
+}
+
+.notes-empty-add:hover .notes-empty-icon {
+    box-shadow: 0 0 0 3px var(--ud-gold-deep);
+    transform: translateY(-2px);
+}
+
+.notes-empty-title,
+.notes-empty-state h2 {
+    margin: 14px 0 4px;
+    color: var(--ud-navy);
+    font-size: calc(21px + var(--font-bump));
+}
+
+.notes-empty-title {
+    display: block;
+    font-weight: 700;
+}
+
+.notes-empty-state p {
+    margin: 0;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--ud-gold-deep);
+    outline-offset: 2px;
+}
+
+textarea:focus-visible {
+    outline: 3px solid var(--ud-gold-deep);
+    outline-offset: 2px;
+}
+
+.task-panel {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 10px;
+    background: var(--panel-bg);
+    color: #fff;
+}
+
+/* Fields wrap and share the row by weight, since how many there are
+   changes: "Due" only appears for a course with classes, and "Finish date"
+   hides when a class is the due date. */
+.task-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+.task-form > * {
+    flex: 1 1 130px;
+}
+
+.task-form > .task-add {
+    flex: 0 0 36px;
+}
+
+.task-form > label:first-of-type {
+    flex: 1.5 1 180px;
+}
+
+.task-form > .task-semester-field {
+    flex: 1.3 1 210px;
+}
+
+.task-filter-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin: -10px 0 24px;
+}
+
+.task-filter-bar label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: calc(17px + var(--font-bump));
+}
+
+.task-filter-bar select {
+    min-width: 180px;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.task-form label {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 10px;
+    color: #fff;
+    font-size: calc(20px + var(--font-bump));
+}
+
+.task-form input,
+.task-form select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+}
+
+.task-add {
+    height: 42px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #fff;
+    font-size: calc(36px + var(--font-bump));
+    cursor: pointer;
+}
+
+.task-add:hover {
+    background: var(--blue-fill);
+}
+
+.task-list {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.task-row {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 22px 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--field);
+    color: var(--ud-blue-dark);
+    font-size: calc(18px + var(--font-bump));
+    overflow-wrap: anywhere;
+}
+
+.task-title {
+    display: flex;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.task-title input {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    accent-color: var(--ud-blue);
+}
+
+.task-row.is-complete .task-title span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.task-row.is-overdue {
+    border-left: 4px solid #b23a48;
+}
+
+.task-overdue-label,
+.todo-overdue-label {
+    display: block;
+    color: #b23a48;
+    font-weight: 700;
+}
+
+.task-mobile-label {
+    display: none;
+}
+
+.task-date {
+    display: flex;
+    flex-direction: column;
+    font-size: calc(16px + var(--font-bump));
+}
+
+.task-date-label {
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.task-semester {
+    display: block;
+}
+
+.task-actions,
+.task-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    grid-column: 1 / -1;
+}
+
+.task-actions {
+    justify-content: flex-end;
+}
+
+.task-actions button,
+.task-edit-actions button {
+    padding: 7px 14px;
+    border: 1px solid var(--ud-blue);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--ud-blue-dark);
+    font: inherit;
+    cursor: pointer;
+}
+
+.task-actions button:hover,
+.task-edit-actions button:hover {
+    background: var(--ud-gold);
+}
+
+.task-actions .task-delete {
+    border-color: #ad2525;
+    color: #ad2525;
+}
+
+.task-edit-notice {
+    color: #fff;
+    margin: 0 0 16px;
+}
+
+/* ---------- Settings ---------- */
+
+/* Settings open over the current page, which blurs behind them. */
+.settings-dialog {
+    width: min(92vw, 640px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: var(--canvas);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+    color: var(--ink);
+    animation: settings-in 200ms ease-out;
+}
+
+.settings-dialog::backdrop {
+    background: rgb(10 20 35 / 28%);
+    backdrop-filter: blur(6px);
+    animation: settings-fade 200ms ease-out;
+}
+
+@keyframes settings-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+}
+
+@keyframes settings-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+.settings-panel {
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 22px 24px 4px;
+}
+
+.settings-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.settings-dialog-header h2 {
+    margin: 0;
+    padding-bottom: 4px;
+    border-bottom: 4px solid var(--ud-gold);
+    color: var(--ud-blue);
+    font-size: calc(30px + var(--font-bump));
+}
+
+.settings-close {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: calc(22px + var(--font-bump));
+    line-height: 1;
+}
+
+.settings-close:hover {
+    border-color: var(--ud-blue);
+    color: var(--ud-blue);
+}
+
+.settings-card {
+    margin-bottom: clamp(12px, 2.4vh, 24px);
+    padding: clamp(14px, 2.4vh, 24px) 28px;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ud-gold);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.settings-card h3 {
+    margin: 0 0 16px;
+    color: var(--ud-navy);
+    font-size: calc(25px + var(--font-bump));
+}
+
+.settings-card p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: calc(16px + var(--font-bump));
+}
+
+.settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: clamp(8px, 1.6vh, 16px) 0;
+    cursor: pointer;
+}
+
+.settings-row + .settings-row {
+    border-top: 1px solid var(--line);
+}
+
+.settings-row > span {
+    display: grid;
+    gap: 4px;
+}
+
+.settings-row strong {
+    color: var(--ink);
+    font-size: calc(19px + var(--font-bump));
+}
+
+.settings-row small {
+    color: var(--muted);
+    font-size: calc(15px + var(--font-bump));
+}
+
+.settings-select {
+    width: min(100%, 235px);
+    max-width: 100%;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+    cursor: pointer;
+}
+
+.settings-switch {
+    position: relative;
+    flex: 0 0 52px;
+    width: 52px;
+    height: 30px;
+    margin: 0;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    appearance: none;
+    background: var(--soft-blue);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.settings-switch::before {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--field);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+    content: "";
+    transition: transform 150ms ease;
+}
+
+.settings-switch:checked {
+    border-color: var(--blue-fill);
+    background: var(--blue-fill);
+}
+
+.settings-switch:checked::before {
+    transform: translateX(22px);
+}
+
+.settings-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.settings-roles button {
+    min-width: 150px;
+    padding: 12px 22px;
+    border: 2px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(18px + var(--font-bump));
+    font-weight: 700;
+}
+
+.settings-roles button[aria-pressed="true"] {
+    border-color: var(--blue-fill);
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.settings-card .settings-role-hint {
+    margin: 18px 0 0;
+}
+
+/* Surfaces with fixed light colors need a dark counterpart. */
+.is-dark .brand {
+    background: #fff;
+}
+
+.is-dark .task-row {
+    color: var(--ink);
+}
+
+.is-dark .task-actions button,
+.is-dark .task-edit-actions button {
+    color: var(--ud-blue);
+}
+
+.is-dark .notes-empty-state,
+.is-dark .empty-message {
+    border-color: var(--line);
+}
+
+.is-dark .notes-empty-icon,
+.is-dark .note-card-actions button:hover {
+    background: var(--soft-blue);
+}
+
+.is-dark .save-note-button:hover:not(:disabled) {
+    background: var(--fill-hover);
+}
+
+.is-dark .nav-link.active,
+.is-dark .sidebar-toggle:hover {
+    color: var(--accent-ink);
+}
+
+.is-dark .calendar-grid.is-week .calendar-day.is-today {
+    background: var(--soft-gold);
+}
+
+.is-dark .calendar-day.is-today .calendar-date {
+    color: var(--accent-ink);
+}
+
+.is-dark .calendar-event,
+.is-dark .calendar-notice {
+    background: var(--soft-gold);
+    color: var(--ink);
+}
+
+.is-dark .calendar-dialog-error,
+.is-dark .calendar-delete:hover {
+    background: #4d2828;
+    color: #ffbdb5;
+}
+
+/* ---------- Welcome and Markdown guide dialogs ---------- */
+
+.welcome-role-dialog,
+.markdown-guide-dialog {
+    width: min(90vw, 580px);
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 32px;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--ud-gold);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+    color: var(--ink);
+    font: inherit;
+}
+
+.welcome-role-dialog::backdrop,
+.markdown-guide-dialog::backdrop {
+    background: rgb(10 32 54 / 58%);
+    backdrop-filter: blur(2px);
+}
+
+.markdown-guide-dialog {
+    width: min(92vw, 840px);
+    max-height: min(88dvh, 900px);
+    overflow: hidden;
+}
+
+.markdown-guide-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.markdown-guide-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.markdown-guide-header h2 {
+    margin: 0;
+    color: var(--ud-blue);
+    font-size: calc(28px + var(--font-bump));
+}
+
+.markdown-guide-header button {
+    flex-shrink: 0;
+}
+
+.markdown-guide-content {
+    overflow: auto;
+    min-height: 0;
+    line-height: 1.5;
+}
+
+.markdown-guide-content > p {
+    margin: 0 0 18px;
+}
+
+.markdown-guide-content a {
+    color: var(--ud-blue);
+}
+
+.markdown-guide-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: calc(15px + var(--font-bump));
+}
+
+.markdown-guide-table th,
+.markdown-guide-table td {
+    padding: 14px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.markdown-guide-table thead {
+    background: var(--soft-blue);
+    color: var(--ud-blue-dark);
+}
+
+.markdown-guide-table pre {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 400;
+}
+
+.markdown-guide-content > .markdown-guide-tip {
+    margin-top: 18px;
+    color: var(--muted);
+}
+
+.welcome-role-dialog h1 {
+    margin: 0;
+    color: var(--ud-blue);
+    font-size: calc(32px + var(--font-bump));
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.welcome-role-dialog p {
+    margin: 12px 0 28px;
+    color: var(--muted);
+    font-size: calc(18px + var(--font-bump));
+}
+
+.welcome-role-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.welcome-role-options button {
+    min-height: 64px;
+    padding: 12px 18px;
+    border: 2px solid var(--blue-fill);
+    border-radius: 8px;
+    background: var(--blue-fill);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(18px + var(--font-bump));
+    font-weight: 700;
+    transition: filter 150ms ease;
+}
+
+.welcome-role-options button:hover {
+    filter: brightness(1.12);
+}
+
+.welcome-role-options button:focus-visible {
+    outline: 3px solid var(--ud-gold-deep);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .welcome-role-dialog,
+    .markdown-guide-dialog {
+        width: min(94vw, 480px);
+        padding: 24px;
+    }
+
+    .welcome-role-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1200px) {
+    .task-form,
+    .task-form.is-editing {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .task-form > label:first-of-type,
+    .task-form > .task-semester-field {
+        grid-column: 1 / -1;
+    }
+
+    .task-add {
+        grid-column: 1 / -1;
+        grid-row: 5;
+        background: var(--blue-fill);
+    }
+
+    .task-row {
+        grid-template-columns: 1fr;
+    }
+
+    .task-mobile-label {
+        display: inline;
+        font-weight: 700;
+    }
+
+    .task-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .course-grid {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 700px) {
+    .app-shell:not(.is-collapsed) .sidebar {
+        z-index: 1;
+        margin-right: -144px;
+    }
+
+    .main-content {
+        padding: clamp(10px, 2.5vh, 20px) 18px;
+    }
+
+    .course-toolbar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .create-course {
+        grid-column: auto;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .settings-dialog,
+    .settings-dialog::backdrop {
+        animation: none;
+    }
+
+    .sidebar,
+    .nav-link,
+    .nav-link::before,
+    .course-card,
+    .brand {
+        transition: none;
+    }
+
+    .course-card:hover,
+    .brand:hover {
+        transform: none;
+    }
+}
+
+/* ---------- Class notes and tasks due at a class ---------- */
+
+.task-due-class {
+    color: inherit;
+    font-size: calc(13px + var(--font-bump));
+    opacity: 0.85;
+}
+
+.note-class-date {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+/* ---------- Notes notebook: one section per course ---------- */
+
+.notes-notebook {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+
+.notes-course-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.notes-course-dot {
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--muted);
+    align-self: center;
+}
+
+.notes-course-header h2 {
+    margin: 0;
+    color: var(--ud-navy);
+    font-size: calc(21px + var(--font-bump));
+}
+
+.notes-course-meta {
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.notes-course-add {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    place-items: center;
+    align-self: center;
+    border: 0;
+    border-radius: 8px;
+    background: var(--soft-blue);
+    color: var(--ud-blue);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: calc(17px + var(--font-bump));
+}
+
+.notes-course-add:hover {
+    box-shadow: 0 0 0 2px var(--ud-gold-deep);
+}
+
+.notes-course-pickup {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-left: 4px solid var(--ud-gold);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ud-gold) 22%, var(--surface));
+    color: var(--ink);
+}
+
+.note-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.note-checklist li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+}
+
+.note-checklist label {
+    display: flex;
+    flex: 1 1 140px;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--ink);
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.note-checklist input {
+    margin-top: 4px;
+    accent-color: var(--ud-blue);
+}
+
+.note-checklist li.is-done label span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.note-make-task {
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 700;
+}
+
+.note-make-task:hover {
+    border-color: var(--ud-gold-deep);
+    background: var(--soft-blue);
+}
+
+.note-task-link {
+    width: 100%;
+    padding-left: 24px;
+    color: var(--muted);
+    font-size: calc(12px + var(--font-bump));
+}
+
+.note-next-class {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--ud-gold) 25%, var(--surface));
+    color: var(--ink);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.class-pickup {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--ud-gold) 30%, var(--surface));
+    color: var(--ink);
+}
+
+.class-pickup p {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+}
+
+.class-pickup small,
+.class-notes small {
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+
+.class-notes {
+    display: grid;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+
+.class-notes label {
+    display: grid;
+    gap: 4px;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.class-notes textarea,
+.class-notes input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+
+/* ---------- Focus mode, across the site ---------- */
+
+/* The sidebar switch shows it's on without looking like the current page. */
+.focus-mode-toggle[aria-pressed="true"] {
+    color: var(--ud-gold);
+}
+
+.focus-mode-toggle[aria-pressed="true"]::before {
+    height: 60%;
+}
+
+.focus-mode-toggle[aria-pressed="true"] .nav-label::after {
+    content: " · On";
+    font-size: calc(13px + var(--font-bump));
+    font-weight: 700;
+}
+
+/* Decoration and taglines step aside, and titles take less room. */
+.app-shell.is-focus-mode .main-content::before {
+    display: none;
+}
+
+.is-focus-mode .home-header p,
+.is-focus-mode .page-header > p {
+    display: none;
+}
+
+.is-focus-mode .home-header h1,
+.is-focus-mode .page-header h1 {
+    font-size: calc(28px + var(--font-bump));
+}
+
+/* Courses: each card says when the class next meets and what's due, three
+   to a row. Setup (templates, holidays, delete) waits for focus mode off. */
+.is-focus-mode .courses-page .course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    align-items: start;
+    gap: 18px;
+}
+
+.is-focus-mode .courses-page .course-card {
+    min-height: 0;
+}
+
+.course-focus {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: calc(15px + var(--font-bump));
+}
+
+.course-focus p {
+    margin: 0;
+}
+
+.course-focus-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.course-focus-next strong {
+    color: var(--ud-navy);
+}
+
+.course-focus-tasks ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.course-focus-tasks li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.course-focus-tasks time {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.course-focus-tasks li.is-overdue time {
+    color: #b23a48;
+    font-weight: 700;
+}
+
+.course-focus .course-focus-more {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.is-dark .course-focus-next strong {
+    color: inherit;
+}
+
+/* Calendar: the grid takes the whole width. The unscheduled topics list
+   and the key are for planning, not for checking what's on. */
+.is-focus-mode .calendar-page .calendar-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.is-focus-mode .calendar-page .calendar-unscheduled,
+.is-focus-mode .calendar-page .calendar-legend {
+    display: none;
+}
+
+/* Planning Notes: notes are already grouped by course, so the cards drop
+   their course picker (Edit still changes it). The filter and sort step
+   aside too, since each course header has its own pencil, unless a
+   filter is on, so it can still be cleared. */
+.is-focus-mode .note-card .note-course,
+.is-focus-mode .notes-toolbar:not(.is-filtered) {
+    display: none;
+}
+
+/* With a mouse, a note's Edit and Delete show when it's pointed at. */
+@media (hover: hover) {
+    .is-focus-mode .note-card .note-card-actions {
+        opacity: 0;
+        transition: opacity 0.15s;
+    }
+
+    .is-focus-mode .note-card:hover .note-card-actions,
+    .is-focus-mode .note-card:focus-within .note-card-actions {
+        opacity: 1;
+    }
+}
+
+/* Task View: one line per task, so a week's work fits on screen. */
+.is-focus-mode .task-list {
+    gap: 8px;
+}
+
+.is-focus-mode .task-row {
+    grid-template-columns:
+        minmax(0, 1.6fr) minmax(0, 0.7fr) minmax(0, 0.9fr)
+        auto;
+    align-items: center;
+    padding: 10px 14px;
+    font-size: calc(16px + var(--font-bump));
+}
+
+.is-focus-mode .task-row .task-title input {
+    margin-top: 0;
+}
+
+.is-focus-mode .task-row .task-date-label,
+.is-focus-mode .task-row .task-semester {
+    display: none;
+}
+
+.is-focus-mode .task-row .task-date {
+    font-size: calc(15px + var(--font-bump));
+}
+
+.is-focus-mode .task-row .task-actions {
+    grid-column: auto;
+    gap: 6px;
+}
+
+.is-focus-mode .task-row .task-actions button {
+    padding: 4px 10px;
+    font-size: calc(14px + var(--font-bump));
+}
+
+@media (max-width: 700px) {
+    .is-focus-mode .task-row {
+        grid-template-columns: 1fr;
+    }
+
+    .is-focus-mode .task-row .task-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- To-Do & Reminders heading, with its Add button ---------- */
+
+.todo-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin: clamp(8px, 2vh, 28px) 0 clamp(6px, 1.4vh, 14px);
+}
+
+.todo-section .todo-heading h2 {
+    margin: 0;
+}
+
+.home-focus .todo-heading {
+    margin-top: 0;
+}
+
+.todo-add {
+    flex-shrink: 0;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--blue-fill);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.todo-add span {
+    margin-right: 2px;
+    font-size: calc(17px + var(--font-bump));
+    line-height: 0;
+}
+
+.todo-add:hover {
+    background: var(--ud-blue-dark);
+}
+
+.is-dark .todo-add:hover {
+    background: var(--fill-hover);
+}
+
+/* Focus mode's "Show N completed" on Task View. */
+.task-completed-toggle {
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.task-completed-toggle:hover {
+    background: var(--soft-blue);
+}

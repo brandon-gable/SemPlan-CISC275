@@ -1,0 +1,470 @@
+.courses-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.courses-count {
+    margin: 0 0 clamp(6px, 1.4vh, 16px);
+    color: var(--muted);
+}
+.courses-page .course-card {
+    min-height: 340px;
+    overflow-wrap: anywhere;
+}
+.courses-page .course-card[role="link"] {
+    cursor: pointer;
+}
+.courses-page .course-card[role="link"]:focus-visible {
+    outline: 2px solid var(--ud-blue);
+    outline-offset: 2px;
+}
+.courses-page .course-card h2 {
+    margin: 0 0 6px;
+    color: var(--ud-blue);
+    font-size: calc(26px + var(--font-bump));
+}
+.courses-page .course-name {
+    font-weight: 600;
+}
+.course-facts {
+    display: grid;
+    gap: 10px;
+    margin: 22px 0;
+}
+.course-facts div {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+}
+.course-facts dt {
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+.course-facts dd {
+    margin: 0;
+}
+.course-meeting-dates {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+.course-task-summary {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+}
+.courses-page .course-task-summary p {
+    margin-top: 6px;
+    font-size: calc(14px + var(--font-bump));
+    color: var(--muted);
+}
+
+/* A course with no details yet shows just the link below, not a gap. */
+.courses-page .course-facts:empty {
+    display: none;
+}
+
+.courses-page .course-facts:empty + .course-add-details {
+    margin-top: 12px;
+}
+
+/* One link for whatever details are blank, instead of "Not added" rows. */
+.courses-page .course-card .course-add-details {
+    align-self: flex-start;
+    margin: 0 0 12px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.courses-page .course-card .course-add-details:hover {
+    color: var(--ud-blue-dark);
+    background: none;
+}
+
+/* How many upcoming classes have something planned. */
+.course-plan-meter {
+    height: 6px;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--soft-blue);
+}
+
+.course-plan-meter span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ud-blue);
+}
+.course-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+.course-dialog {
+    width: min(580px, calc(100% - 32px));
+    max-height: 90vh;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--ud-blue);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+}
+.course-dialog::backdrop {
+    background: rgb(0 25 50 / 55%);
+}
+.course-dialog h2 {
+    margin-top: 0;
+    color: var(--ud-navy);
+}
+.course-dialog p {
+    color: var(--muted);
+}
+.course-form-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.course-form-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+}
+.course-form-fields input,
+.course-form-fields select {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font: inherit;
+}
+.course-form-fields input[type="color"] {
+    padding: 3px;
+    cursor: pointer;
+}
+.meeting-schedule {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.meeting-schedule legend {
+    padding: 0;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+}
+.meeting-schedule > p {
+    margin: 4px 0 10px;
+    font-size: calc(12px + var(--font-bump));
+}
+.meeting-days,
+.meeting-time {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.meeting-days legend,
+.meeting-time legend {
+    margin-bottom: 6px;
+    font-size: calc(12px + var(--font-bump));
+}
+.meeting-day-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+.meeting-day-options label {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    font-size: calc(13px + var(--font-bump));
+    font-weight: 400;
+    cursor: pointer;
+}
+.meeting-day-options input[type="checkbox"] {
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    accent-color: var(--ud-blue);
+    cursor: pointer;
+}
+.meeting-times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 12px;
+}
+.meeting-time-selects {
+    display: grid;
+    grid-template-columns: 54px 54px 64px;
+    gap: 4px;
+}
+.meeting-time-selects label {
+    gap: 3px;
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 400;
+}
+.meeting-time-selects select {
+    height: 28px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: calc(13px + var(--font-bump));
+}
+.course-date-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 12px;
+}
+.meeting-schedule > .meeting-date-help {
+    margin: 6px 0 0;
+}
+.course-holidays {
+    min-width: 0;
+    margin: 14px 0 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+.course-form-fields .course-holidays {
+    display: none;
+}
+.course-holidays legend {
+    padding: 0 4px;
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 600;
+}
+.course-holidays .meeting-date-help {
+    margin: 0 0 8px;
+}
+.holiday-add {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.holiday-add label {
+    gap: 3px;
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 400;
+}
+.holiday-add input {
+    width: 156px;
+    height: 28px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: calc(13px + var(--font-bump));
+}
+.holiday-add button,
+.holiday-list button {
+    padding: 5px 9px;
+    border: 1px solid var(--ud-blue);
+    border-radius: 4px;
+    background: var(--field);
+    color: var(--ud-blue);
+    font: inherit;
+    font-size: calc(12px + var(--font-bump));
+    cursor: pointer;
+}
+.holiday-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.holiday-list li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    background: var(--soft-blue);
+    font-size: calc(12px + var(--font-bump));
+}
+.holiday-list button {
+    padding: 1px 4px;
+    border: 0;
+    background: transparent;
+    text-decoration: underline;
+}
+.course-date-inputs label {
+    gap: 3px;
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 400;
+}
+.course-date-inputs input {
+    width: 156px;
+    height: 28px;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: calc(13px + var(--font-bump));
+}
+.meeting-clear {
+    margin-top: 10px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ud-blue);
+    font: inherit;
+    font-size: calc(12px + var(--font-bump));
+    text-decoration: underline;
+    cursor: pointer;
+}
+.course-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+.course-dialog-actions button {
+    padding: 9px 16px;
+    border: 1px solid var(--ud-blue);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ud-blue);
+    font: inherit;
+    cursor: pointer;
+}
+.course-dialog-actions .course-primary {
+    background: var(--blue-fill);
+    color: white;
+}
+.courses-page .course-danger {
+    border-color: #ad2525;
+    color: #ad2525;
+}
+.courses-page .course-danger:hover {
+    background: #ad2525;
+    color: white;
+}
+.course-dialog .course-error {
+    color: #ad2525;
+}
+.courses-page .create-course {
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    .course-form-fields {
+        grid-template-columns: 1fr;
+    }
+    .course-dialog {
+        padding: 20px;
+    }
+}
+
+.course-template-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.courses-page .course-template p {
+    margin-top: 10px;
+    font-size: calc(14px + var(--font-bump));
+}
+
+.saved-templates-section {
+    margin-top: clamp(12px, 2.5vh, 40px);
+    padding-top: clamp(10px, 2vh, 24px);
+    border-top: 1px solid var(--line);
+}
+
+/* The course cards take the page's leftover height and scroll inside it;
+   saved templates get a capped strip below. */
+.courses-page .course-grid {
+    flex: 1 1 0;
+    align-content: start;
+    /* Rows keep their cards' full height and the grid scrolls; otherwise
+       the rows squash and each card's text spills over the one below. */
+    grid-auto-rows: max-content;
+    min-height: 240px;
+    margin: 0;
+    overflow-y: auto;
+    padding: 4px 4px 8px;
+}
+
+.courses-page .saved-templates-section {
+    flex: 0 1 auto;
+    max-height: 30vh;
+    min-height: 0;
+    overflow-y: auto;
+}
+.saved-templates-section h2 {
+    margin: 0 0 16px;
+    color: var(--ud-navy);
+    font-size: calc(24px + var(--font-bump));
+}
+.saved-templates-empty {
+    margin: 0;
+    color: var(--muted);
+}
+.saved-template-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.saved-template-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+}
+.saved-template-card h3,
+.saved-template-card p {
+    margin: 0;
+}
+.saved-template-card h3 {
+    color: var(--ud-blue);
+    font-size: calc(20px + var(--font-bump));
+}
+.saved-template-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+.saved-template-card button {
+    padding: 8px 16px;
+    border: 2px solid var(--ud-blue);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    font: inherit;
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 600;
+    cursor: pointer;
+}
+.saved-template-card button:hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+@media (max-width: 600px) {
+    .saved-template-list {
+        grid-template-columns: 1fr;
+    }
+}

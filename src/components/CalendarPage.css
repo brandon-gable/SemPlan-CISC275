@@ -1,0 +1,1968 @@
+/* Calendar page. Colors come from the UD palette tokens in App.css. */
+
+.calendar-print-only {
+    display: none;
+}
+
+.calendar-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px 24px;
+    margin: 0 0 clamp(8px, 2vh, 18px);
+    padding: clamp(10px, 1.6vh, 16px) 20px clamp(12px, 2vh, 20px);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ud-blue);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.calendar-toolbar label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* The semester's dates, as a line under the page title. */
+.calendar-page .page-header .calendar-semester-dates {
+    margin-top: 6px;
+    font-size: calc(15px + var(--font-bump));
+}
+
+.calendar-toolbar select {
+    width: 190px;
+    height: 38px;
+    padding: 1px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.calendar-toolbar button,
+.calendar-unscheduled button {
+    height: 38px;
+    padding: 2px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--blue-fill);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+    font-weight: 600;
+}
+
+/* "Fill N empty classes" sits between the topics and Create Topic. */
+.calendar-unscheduled button.calendar-fill-topics {
+    width: 100%;
+    height: auto;
+    min-height: 36px;
+    margin: 4px 0 8px;
+    padding: 6px 12px;
+    font-size: calc(15px + var(--font-bump));
+    line-height: 1.2;
+}
+
+/* Grows to fit rather than spilling when the panel is too narrow for one
+   line. */
+.calendar-unscheduled button.calendar-create-topic {
+    height: auto;
+    min-height: 38px;
+    padding: 6px 12px;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.calendar-toolbar button:disabled,
+.calendar-unscheduled button:disabled {
+    background: var(--soft-blue);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* ---------- Month navigation ---------- */
+
+.calendar-month-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 clamp(6px, 1.4vh, 14px);
+}
+
+.calendar-month-nav h2 {
+    min-width: 190px;
+    margin: 0;
+    color: var(--ud-navy);
+    font-size: calc(24px + var(--font-bump));
+    text-align: center;
+}
+
+.calendar-month-nav button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 2px solid var(--ud-blue);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font-size: calc(22px + var(--font-bump));
+    line-height: 26px;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.calendar-month-nav button:hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.calendar-view-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 8px;
+}
+
+.calendar-view-toggle span {
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.calendar-month-nav .calendar-view-toggle button {
+    width: auto;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 600;
+}
+
+.calendar-month-nav .calendar-view-toggle button[aria-pressed="true"] {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.calendar-sync-status {
+    margin: 0 0 0 auto;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.calendar-day-filters,
+.calendar-day-filters label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-day-filters {
+    gap: 12px;
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+}
+
+.calendar-day-filters select {
+    max-width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+}
+
+.calendar-day-filters input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--ud-blue);
+}
+
+.calendar-day-filters label:has(input:disabled) {
+    color: var(--muted);
+}
+
+/* ---------- Layout ---------- */
+
+/* The grid takes the page's leftover height; the topics list beside it
+   scrolls within that height. */
+.calendar-page .calendar-layout {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 20px;
+    min-height: 230px;
+}
+
+.calendar-layout .calendar-unscheduled {
+    align-self: start;
+    max-height: 100%;
+    overflow-y: auto;
+}
+
+.calendar-unscheduled {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--ud-gold);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+.calendar-unscheduled h3 {
+    margin: 0;
+    color: var(--ud-navy);
+    font-size: calc(18px + var(--font-bump));
+}
+
+.calendar-unscheduled > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+}
+
+.calendar-unscheduled ul,
+.calendar-meeting ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.calendar-empty {
+    margin: 0;
+    padding: 12px;
+    border: 2px dashed var(--line);
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+    text-align: center;
+}
+
+/* Topics and activities sit in narrow day cells, so even a single long
+   word ("statements") breaks rather than spilling out of the chip. */
+.calendar-topic,
+.calendar-activity {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.calendar-topic {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 8px 6px 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    cursor: grab;
+    font-size: calc(15px + var(--font-bump));
+    line-height: 1.3;
+}
+
+.calendar-topic:hover {
+    border-color: var(--ud-gold);
+}
+
+.calendar-topic-title {
+    min-width: 0;
+}
+
+/* Topics are marked by an open book in their course's color instead of the
+   colored edge class meetings have. */
+.calendar-topic-icon {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 4px;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: var(--course-color, var(--ud-blue));
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+/* What to pick up with, left by the last class's notes. */
+.calendar-pickup {
+    margin: 4px 0 0;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--ud-gold) 30%, var(--surface));
+    color: var(--ink);
+    font-size: calc(12px + var(--font-bump));
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.calendar-meeting-note {
+    margin-left: 4px;
+    font-weight: 400;
+}
+
+.calendar-topic.is-dragging {
+    opacity: 0.5;
+}
+
+.is-drop-target {
+    outline: 3px dashed var(--ud-gold-deep);
+    outline-offset: -3px;
+}
+
+/* ---------- Month grid ---------- */
+
+.calendar-grid-wrap {
+    min-height: 0;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+}
+
+/* Filling the wrap's height spreads the weeks evenly down the space. */
+.calendar-grid {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.calendar-grid thead th {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    padding: 10px 8px;
+    border-bottom: 3px solid var(--ud-gold);
+    background: var(--blue-fill);
+    color: #fff;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.calendar-grid abbr {
+    text-decoration: none;
+}
+
+/* A floor, not a set height: rows grow to fill the grid. */
+.calendar-day {
+    height: 52px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+}
+
+.calendar-day > * + * {
+    margin-top: 6px;
+}
+
+.calendar-day-content > * + * {
+    margin-top: 6px;
+}
+
+.calendar-grid.is-month .calendar-day {
+    height: 190px;
+    padding: 0;
+}
+
+/* A month day doesn't scroll: it shows what fits, and a "+N more" button
+   (ClippedDay) opens the rest. */
+.calendar-grid.is-month .calendar-day-content {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.calendar-day-items > * + * {
+    margin-top: 6px;
+}
+
+/* Points out what Home's "Needs attention" sent you to fix: a gold ring
+   that pulses a few times, then goes away. */
+.calendar-meeting.is-attention,
+.calendar-unscheduled.is-attention {
+    outline: 3px solid var(--ud-gold);
+    outline-offset: 2px;
+    animation: calendar-attention 900ms ease-in-out 3;
+}
+
+@keyframes calendar-attention {
+    50% {
+        outline-offset: 6px;
+        outline-color: var(--ud-gold-deep);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-meeting.is-attention,
+    .calendar-unscheduled.is-attention {
+        animation: none;
+    }
+}
+
+/* Items cut off by "+N more" fade out just above it rather than ending in
+   a sliver. The button's own strip stays fully visible. */
+.calendar-grid.is-month .calendar-day-content.has-more {
+    mask-image: linear-gradient(
+        to bottom,
+        #000 calc(100% - 50px),
+        transparent calc(100% - 24px),
+        #000 calc(100% - 24px)
+    );
+}
+
+.calendar-day-more {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 24px;
+    padding: 0 8px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(13px + var(--font-bump));
+    font-weight: 700;
+    text-align: left;
+}
+
+.calendar-day-more:hover,
+.calendar-day-more:focus-visible {
+    background: var(--soft-blue);
+    color: var(--ud-blue-dark);
+}
+
+/* The whole day, opened from "+N more". */
+.calendar-day-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.calendar-dialog-planning-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0 4px;
+}
+
+.calendar-dialog-topic-bank {
+    max-height: 180px;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--canvas);
+}
+
+.calendar-dialog-topic-bank h3 {
+    margin: 0;
+    color: var(--ud-navy);
+    font-size: calc(16px + var(--font-bump));
+}
+
+.calendar-dialog-topic-bank p {
+    margin: 4px 0 8px;
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+}
+
+.calendar-dialog-topic-bank ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.calendar-dialog-topic-bank .calendar-topic {
+    margin: 0;
+}
+
+.calendar-dialog-add-activity {
+    width: 100%;
+}
+
+.calendar-date {
+    display: inline-block;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+}
+
+.calendar-day.is-outside {
+    background: var(--canvas);
+}
+
+.calendar-day.is-outside .calendar-date {
+    color: #9aa6b5;
+}
+
+/* The selected week is one outline in the theme color around all its days.
+   Days from another month keep their greyed look inside it, and the 1st
+   names its month, so a week that crosses months still shows where. */
+.calendar-day.is-selected-week {
+    --week-edge: var(--ud-blue);
+    --edge-left: 0;
+    --edge-right: 0;
+    --week-outline:
+        inset 0 3px 0 var(--week-edge), inset 0 -3px 0 var(--week-edge),
+        inset var(--edge-left) 0 0 var(--week-edge),
+        inset var(--edge-right) 0 0 var(--week-edge);
+    box-shadow: var(--week-outline);
+}
+
+:not(.is-selected-week) + .calendar-day.is-selected-week,
+.calendar-day.is-selected-week:first-child {
+    --edge-left: 3px;
+}
+
+.calendar-day.is-selected-week:not(:has(+ .calendar-day.is-selected-week)) {
+    --edge-right: -3px;
+}
+
+.calendar-grid .calendar-week-col.is-selected-week {
+    box-shadow: inset 4px 0 0 var(--ud-blue);
+}
+
+.calendar-day.is-month-start .calendar-date {
+    padding: 0 6px;
+    border-radius: 13px;
+    white-space: nowrap;
+}
+
+/* Today stands out in the theme's accent, inside a selected week too. */
+.calendar-day.is-today {
+    background: color-mix(in srgb, var(--ud-gold) 18%, var(--surface));
+    box-shadow: inset 0 0 0 3px var(--ud-gold-deep);
+}
+
+/* Inside the selected week, today's ring sits just within the week outline
+   so the outline stays unbroken. */
+.calendar-day.is-today.is-selected-week {
+    box-shadow:
+        var(--week-outline),
+        inset 0 0 0 6px var(--ud-gold-deep);
+}
+
+.calendar-day.is-today .calendar-date {
+    min-width: 30px;
+    height: 30px;
+    background: var(--ud-gold);
+    box-shadow: 0 0 0 2px var(--ud-gold-deep);
+    color: var(--accent-ink);
+    line-height: 30px;
+}
+
+.calendar-event {
+    margin-bottom: 0;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: var(--soft-gold);
+    color: var(--ud-navy);
+    font-size: calc(12px + var(--font-bump));
+    line-height: 1.3;
+}
+.calendar-holiday {
+    margin: 4px 0;
+    padding: 4px 7px;
+    border-left: 3px solid var(--ud-gold);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--ud-gold) 16%, transparent);
+    color: var(--ink);
+    font-size: calc(13px + var(--font-bump));
+    font-weight: 600;
+}
+
+/* A tint of the course's color, so the text stays readable with any color in
+   light or dark mode, plus a solid edge showing the color itself. */
+.calendar-meeting {
+    padding: 6px;
+    border-left: 5px solid var(--course-color, var(--ud-blue));
+    border-radius: 6px;
+    background: color-mix(
+        in srgb,
+        var(--course-color, var(--ud-blue)) 28%,
+        var(--surface)
+    );
+}
+
+.calendar-meeting {
+    cursor: pointer;
+}
+
+.calendar-meeting:hover {
+    box-shadow: inset 0 0 0 2px var(--course-color, var(--ud-blue));
+}
+
+.calendar-meeting-label {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 700;
+    text-align: left;
+}
+
+.calendar-meeting-time {
+    display: block;
+    font-weight: 400;
+}
+
+.calendar-meeting ul:not(:empty) {
+    margin-top: 6px;
+}
+
+.calendar-meeting .calendar-topic {
+    padding: 4px 6px;
+    font-size: calc(13px + var(--font-bump));
+}
+
+/* Activities are filled with a tint of their course's color and marked with
+   a clipboard, while topics stay plain white chips. */
+.calendar-activity {
+    --activity-fill: color-mix(
+        in srgb,
+        var(--course-color, var(--ud-blue)) 18%,
+        var(--surface)
+    );
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 6px;
+    cursor: default;
+    border: 2px solid var(--course-color, var(--ud-blue));
+    border-left-width: 6px;
+    border-radius: 4px;
+    background: var(--activity-fill);
+    font-size: calc(13px + var(--font-bump));
+    line-height: 1.3;
+}
+
+.calendar-activity-icon {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 4px;
+    vertical-align: -0.2em;
+    fill: none;
+    stroke: var(--course-color, var(--ud-blue));
+    stroke-linecap: round;
+    stroke-width: 1.6;
+}
+
+.calendar-activity-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding-right: 16px;
+}
+
+.calendar-activity-check input {
+    flex: none;
+    margin-top: 3px;
+    accent-color: var(--course-color, var(--ud-blue));
+}
+
+.calendar-activity.is-complete {
+    opacity: 0.65;
+}
+
+.calendar-activity.is-complete strong {
+    text-decoration: line-through;
+}
+
+.calendar-activity.is-overdue {
+    border-color: #b23a48;
+    box-shadow: inset 4px 0 0 #b23a48;
+}
+
+.calendar-overdue-label {
+    color: #b23a48;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* ---------- Key: topic vs activity ---------- */
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 0 8px;
+    padding: 0;
+    color: var(--muted);
+    font-size: calc(14px + var(--font-bump));
+    list-style: none;
+}
+
+.calendar-legend li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.calendar-legend-swatch {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 18px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.calendar-legend-swatch .calendar-topic-icon {
+    --course-color: var(--ud-blue);
+
+    margin: 0;
+    font-size: 12px;
+}
+
+.calendar-legend-swatch.is-activity {
+    --course-color: var(--ud-blue);
+
+    border: 2px solid var(--ud-blue);
+    border-left-width: 6px;
+    background: color-mix(in srgb, var(--ud-blue) 18%, var(--surface));
+}
+
+.calendar-legend-swatch .calendar-activity-icon {
+    margin: 0;
+    font-size: 12px;
+}
+
+.calendar-task {
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 0.25rem;
+    padding: 0.3rem 0.35rem;
+    border-left: 3px solid var(--ud-blue);
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--ud-blue) 18%, transparent);
+    color: var(--ink);
+    overflow: hidden;
+    font-size: 0.76rem;
+}
+
+.calendar-task label {
+    position: relative;
+    display: block;
+    padding-right: 0.85rem;
+}
+
+.calendar-task strong {
+    display: block;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+}
+
+.calendar-task > span {
+    display: block;
+    padding: 0;
+    color: var(--muted);
+    overflow: hidden;
+    font-size: 0.65rem;
+    line-height: 1.2;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-task input {
+    position: absolute;
+    top: 0.1rem;
+    right: 0;
+    margin: 0;
+}
+
+/* Month cells are intentionally compact: give the task name all the room
+   available and keep the due metadata for the more spacious week view. */
+.calendar-grid.is-month .calendar-task {
+    padding: 0.25rem 0.2rem;
+}
+
+.calendar-grid.is-month .calendar-task > span {
+    display: none;
+}
+
+.calendar-task.is-complete {
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+
+.calendar-activity[draggable="true"] {
+    cursor: grab;
+}
+
+.calendar-activity.is-dragging {
+    opacity: 0.5;
+}
+
+.calendar-unscheduled-course {
+    margin: 4px 0;
+    color: var(--ud-blue-dark);
+    font-size: calc(13px + var(--font-bump));
+}
+
+.calendar-activity span {
+    color: var(--muted);
+    font-size: calc(12px + var(--font-bump));
+}
+
+.calendar-placeholder {
+    margin: 0;
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+    text-align: center;
+}
+
+/* ---------- Week view ---------- */
+
+.calendar-header-date {
+    display: block;
+    margin-top: 2px;
+    font-size: calc(18px + var(--font-bump));
+    letter-spacing: normal;
+}
+
+/* The tiny height lets a class block's 100% resolve against the cell's
+   final, stretched height, so a day's one class fills its column. */
+.calendar-grid.is-week .calendar-day {
+    height: 1px;
+    padding: 8px;
+}
+
+.calendar-grid.is-week .calendar-day-content {
+    height: 100%;
+}
+
+.calendar-grid.is-week .calendar-day:not(:has(.calendar-meeting)) {
+    vertical-align: middle;
+}
+
+.calendar-grid.is-week .calendar-day.is-today {
+    background: var(--soft-gold);
+    box-shadow: inset 0 0 0 3px var(--ud-gold-deep);
+}
+
+/* Weekly view has no date circle, so the header marks today instead. */
+.calendar-grid.is-week thead th.is-today {
+    background: var(--ud-gold);
+    color: var(--accent-ink);
+}
+
+.calendar-grid.is-week .calendar-meeting {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 120px;
+}
+
+.calendar-grid.is-week .calendar-day-content > .calendar-meeting:only-child {
+    height: 100%;
+}
+
+.calendar-grid.is-week .calendar-meeting ul:not(:empty) {
+    margin-top: 0;
+}
+
+.calendar-grid.is-week .calendar-meeting .calendar-topic,
+.calendar-grid.is-week .calendar-meeting .calendar-activity {
+    padding: 6px 8px;
+    background: var(--surface);
+    font-size: calc(14px + var(--font-bump));
+    text-align: center;
+}
+
+/* Keeps activities' tint in the week view, which gives meeting contents a
+   plain background above. */
+.calendar-grid.is-week .calendar-meeting .calendar-activity {
+    background: var(--activity-fill);
+}
+
+.calendar-grid.is-week .calendar-meeting .calendar-placeholder {
+    margin: auto 0;
+}
+
+/* ---------- Create topic ---------- */
+
+.calendar-topic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calendar-topic-form input,
+.calendar-dialog-field input {
+    height: 38px;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(15px + var(--font-bump));
+}
+
+.calendar-topic-form div {
+    display: flex;
+    gap: 8px;
+}
+
+.calendar-topic-form button {
+    flex: 1;
+}
+
+.calendar-unscheduled button.is-secondary,
+.calendar-dialog-actions button.is-secondary {
+    border: 2px solid var(--ud-blue);
+    background: transparent;
+    color: var(--ud-blue);
+}
+
+/* ---------- Add activity dialog ---------- */
+
+.calendar-dialog-backdrop {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 45%);
+    animation: calendar-backdrop-in 220ms ease-out;
+}
+
+.calendar-dialog {
+    width: min(100%, 380px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 22px 24px 20px;
+    border-top: 6px solid var(--ud-gold);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+    color: var(--ink);
+    animation: calendar-dialog-in 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes calendar-backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Materialises out of a blur, slightly small and transparent. */
+@keyframes calendar-dialog-in {
+    from {
+        filter: blur(8px);
+        opacity: 0;
+        transform: scale(0.85) translateY(12px);
+    }
+}
+
+.calendar-dialog h2 {
+    margin: 0;
+    color: var(--ud-blue);
+    font-size: calc(24px + var(--font-bump));
+}
+
+.calendar-dialog-course {
+    margin: 2px 0 16px;
+    color: var(--muted);
+    font-size: calc(15px + var(--font-bump));
+}
+
+.calendar-dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.calendar-dialog-field,
+.mini-calendar legend {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--ud-blue-dark);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.calendar-dialog-field input {
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.mini-calendar {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.mini-calendar legend {
+    margin-bottom: 5px;
+    padding: 0;
+}
+
+.mini-calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: var(--ud-navy);
+    font-weight: 700;
+}
+
+.mini-calendar-nav button {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font-size: calc(18px + var(--font-bump));
+    line-height: 24px;
+}
+
+.mini-calendar-nav button:hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.mini-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.mini-calendar-weekday {
+    padding-bottom: 4px;
+    color: var(--muted);
+    font-size: calc(12px + var(--font-bump));
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.mini-calendar-day {
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+}
+
+.mini-calendar-day:hover {
+    background: var(--soft-blue);
+}
+
+.mini-calendar-day.is-outside {
+    color: #9aa6b5;
+}
+
+.mini-calendar-day.is-past {
+    color: #b9c3cf;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.mini-calendar-day.is-past:hover {
+    background: transparent;
+}
+
+.mini-calendar-day.is-today {
+    box-shadow: inset 0 0 0 2px var(--ud-gold);
+    font-weight: 700;
+}
+
+.mini-calendar-day[aria-pressed="true"] {
+    background: var(--blue-fill);
+    color: #fff;
+    font-weight: 700;
+}
+
+.calendar-dialog-error {
+    margin: 0;
+    padding: 8px 10px;
+    border-left: 4px solid #c0392b;
+    border-radius: 4px;
+    background: #fdecea;
+    color: #8e2a1f;
+    font-size: calc(14px + var(--font-bump));
+}
+
+.calendar-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.calendar-dialog-actions button {
+    height: 38px;
+    padding: 2px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--blue-fill);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: calc(16px + var(--font-bump));
+    font-weight: 600;
+}
+
+/* ---------- Topics inside activities ---------- */
+
+/* While a topic is being dragged, activities show they can take it. */
+.calendar-activity.accepts-drop {
+    border-style: dashed;
+}
+
+.calendar-activity-topics {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The selectors match the week-view meeting rules' specificity so these,
+   coming later, win. */
+.calendar-grid .calendar-day .calendar-topic {
+    padding-right: 4px;
+    text-align: left;
+}
+
+.calendar-grid .calendar-activity .calendar-activity-topics .calendar-topic {
+    padding: 3px 4px 3px 6px;
+    font-size: calc(12px + var(--font-bump));
+}
+
+/* ---------- Delete buttons ---------- */
+
+.calendar-delete {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: calc(15px + var(--font-bump));
+    line-height: 18px;
+}
+
+.calendar-delete:hover {
+    background: #fdecea;
+    color: #8e2a1f;
+}
+
+/* The Unscheduled panel's buttons are filled blue; its × buttons stay
+   plain like the rest. */
+.calendar-unscheduled button.calendar-delete {
+    height: 18px;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 400;
+}
+
+.calendar-unscheduled button.calendar-delete:hover {
+    background: #fdecea;
+    color: #8e2a1f;
+}
+
+/* With a mouse, a topic's or activity's × appears only when you point at
+   or tab to it, so the calendar reads as content rather than controls.
+   Touch screens, which can't hover, always show it. */
+@media (hover: hover) {
+    .calendar-topic > .calendar-delete,
+    .calendar-activity > .calendar-delete {
+        opacity: 0;
+        transition: opacity 120ms ease;
+    }
+
+    .calendar-topic:hover > .calendar-delete,
+    .calendar-topic:focus-within > .calendar-delete,
+    .calendar-activity:hover > .calendar-delete,
+    .calendar-activity:focus-within > .calendar-delete {
+        opacity: 1;
+    }
+}
+
+/* Activities keep their × in the top-right corner, clear of the title. */
+.calendar-activity > .calendar-delete {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+}
+
+.calendar-activity > strong,
+.calendar-activity > .calendar-activity-check,
+.calendar-activity > span {
+    padding-inline: 16px;
+}
+
+.calendar-grid.is-month .calendar-activity > strong,
+.calendar-grid.is-month .calendar-activity > .calendar-activity-check,
+.calendar-grid.is-month .calendar-activity > span {
+    padding-inline: 0 16px;
+}
+
+/* ---------- Class cancellation ---------- */
+
+.calendar-dialog-text {
+    margin: 0 0 18px;
+    font-size: calc(15px + var(--font-bump));
+    line-height: 1.45;
+}
+
+.calendar-dialog-actions button.is-danger {
+    background: #b03a2e;
+}
+
+/* Choosing what happens to a cancelled class's topics. */
+.calendar-dialog:has(.cancel-plan-options) {
+    width: min(100%, 460px);
+}
+
+.cancel-plan-topics {
+    margin: -8px 0 14px;
+    padding-left: 20px;
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 600;
+}
+
+.cancel-plan-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.cancel-plan-option {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--ud-blue);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(15px + var(--font-bump));
+    text-align: left;
+}
+
+button.cancel-plan-option {
+    cursor: pointer;
+    transition:
+        background 140ms ease,
+        border-color 140ms ease;
+}
+
+button.cancel-plan-option:hover,
+button.cancel-plan-option:focus-visible {
+    border-left-color: var(--ud-gold);
+    background: var(--soft-gold);
+}
+
+.cancel-plan-option strong {
+    color: var(--ud-blue);
+}
+
+.cancel-plan-option span {
+    color: var(--muted);
+    font-size: calc(13px + var(--font-bump));
+    line-height: 1.4;
+}
+
+.cancel-plan-option.is-plain {
+    border-left-color: #b03a2e;
+}
+
+.cancel-plan-option.is-plain strong {
+    color: #b03a2e;
+}
+
+.cancel-plan-option.is-reschedule {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.cancel-plan-option.is-reschedule label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.cancel-plan-option.is-reschedule select {
+    height: 34px;
+    padding: 2px 6px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: calc(14px + var(--font-bump));
+}
+
+.cancel-plan-option.is-reschedule button {
+    height: 34px;
+    padding: 2px 12px;
+    border: 2px solid var(--ud-blue);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cancel-plan-option.is-reschedule button:hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.calendar-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 8px 10px 8px 14px;
+    border-left: 4px solid var(--ud-gold);
+    border-radius: 6px;
+    background: var(--soft-gold);
+    color: var(--ud-navy);
+    font-size: calc(15px + var(--font-bump));
+}
+
+.calendar-notice span {
+    flex: 1;
+}
+
+.calendar-notice button:not(.calendar-delete) {
+    padding: 4px 12px;
+    border: 2px solid var(--ud-blue);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ud-blue);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+}
+
+.calendar-notice button:not(.calendar-delete):hover {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+@media (max-width: 900px) {
+    .calendar-page .calendar-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 12px;
+        min-height: 360px;
+    }
+
+    .calendar-layout .calendar-unscheduled {
+        align-self: stretch;
+        max-height: 25vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .calendar-month-nav button {
+        transition: none;
+    }
+
+    .calendar-dialog-backdrop,
+    .calendar-dialog {
+        animation: none;
+    }
+}
+
+/* ---------- Week numbers and labels (draft) ---------- */
+
+.calendar-week-label-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+}
+
+.calendar-week-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--ud-gold);
+    color: var(--accent-ink);
+    font-size: calc(14px + var(--font-bump));
+    font-weight: 700;
+}
+
+.calendar-week-label-bar input {
+    flex: 1 1 260px;
+    max-width: 420px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+}
+
+.calendar-reflection {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.calendar-reflection summary {
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.calendar-reflection summary small {
+    margin-left: 8px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.calendar-reflection blockquote {
+    margin: 12px 0 0;
+    padding: 8px 12px;
+    border-left: 4px solid var(--ud-gold);
+    background: var(--soft-gold);
+}
+
+.calendar-reflection fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.calendar-reflection legend {
+    margin-bottom: 6px;
+    padding: 0;
+    font-weight: 600;
+}
+
+.calendar-reflection fieldset button {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--field);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+}
+
+.calendar-reflection fieldset button[aria-pressed="true"] {
+    border-color: var(--blue-fill);
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.calendar-reflection-questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.calendar-reflection-questions label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-weight: 600;
+}
+
+.calendar-reflection-questions textarea {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.calendar-reflection-clear {
+    margin-top: 12px;
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--field);
+    color: var(--ink);
+    cursor: pointer;
+    font: inherit;
+}
+
+.calendar-reflection-hint {
+    margin: 0 0 12px;
+    color: var(--muted);
+}
+
+/* A dot on the week strip marks weeks already reflected on. */
+.calendar-week-strip button.has-reflection {
+    position: relative;
+}
+
+.calendar-week-strip button.has-reflection::after {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ud-gold-deep);
+    content: "";
+}
+
+/* "Week 11 of 16 ▾" in the navigation row opens every week as a panel. */
+.calendar-week-menu {
+    position: relative;
+}
+
+.calendar-month-nav .calendar-week-menu-toggle {
+    width: auto;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: calc(15px + var(--font-bump));
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.calendar-month-nav .calendar-week-menu-toggle[aria-expanded="true"] {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.calendar-week-strip {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 6px);
+    left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: max-content;
+    max-width: min(560px, calc(100vw - 32px));
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+/* On narrow screens the panel spans the navigation row instead of
+   starting at its button, so it can't run off the right edge. */
+@media (max-width: 700px) {
+    .calendar-month-nav {
+        position: relative;
+    }
+
+    .calendar-week-menu {
+        position: static;
+    }
+
+    .calendar-week-strip {
+        right: 0;
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* Undo the navigation row's square arrow-button size for the week
+   buttons inside the panel. */
+.calendar-month-nav .calendar-week-strip button {
+    width: auto;
+    height: auto;
+    line-height: 1.3;
+    font-size: calc(15px + var(--font-bump));
+}
+
+.calendar-week-strip button {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    min-width: 38px;
+    max-width: 110px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.calendar-week-strip button small {
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--muted);
+    font-size: calc(11px + var(--font-bump));
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-week-strip button.has-label {
+    border-color: var(--ud-blue);
+}
+
+.calendar-week-strip button.is-current {
+    box-shadow: inset 0 -3px 0 var(--ud-gold);
+}
+
+.calendar-week-strip button[aria-pressed="true"],
+.calendar-week-strip button[aria-pressed="true"] small {
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+/* A thicker divider and pill-shaped numbers keep week numbers from reading
+   as part of the day numbers beside them. */
+.calendar-grid .calendar-week-col {
+    width: 64px;
+    padding: 8px 4px;
+    border: 1px solid var(--line);
+    border-right: 3px solid var(--line);
+    background: var(--soft-blue);
+    vertical-align: top;
+}
+
+.calendar-grid thead .calendar-week-col {
+    border-bottom: 3px solid var(--ud-gold);
+    background: var(--blue-fill);
+}
+
+.calendar-week-col button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--ud-blue-dark);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.calendar-week-col button span {
+    min-width: 28px;
+    padding: 1px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: calc(12px + var(--font-bump));
+    line-height: 1.5;
+}
+
+.calendar-week-col button:hover span {
+    border-color: var(--ud-blue);
+    color: var(--ud-blue-dark);
+}
+
+.calendar-week-col button[aria-pressed="true"] span {
+    border-color: var(--blue-fill);
+    background: var(--blue-fill);
+    color: #fff;
+}
+
+.calendar-week-col button small {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: calc(11px + var(--font-bump));
+    font-weight: 500;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+/* Print the selected calendar, including content below its scroll areas. */
+@page calendar-schedule {
+    size: landscape;
+    margin: 10mm;
+}
+
+@media print {
+    /* The landscape page is set on the document root: set on an element
+       further in, Chrome starts a new page to switch to it, leaving a blank
+       first page. */
+    :root:has(.calendar-page) {
+        page: calendar-schedule;
+    }
+
+    .app-shell:has(.calendar-page) {
+        color-scheme: light;
+    }
+
+    /* Override theme tokens locally so dark mode stays readable on paper. */
+    .calendar-page {
+        --ink: #111;
+        --muted: #444;
+        --line: #999;
+        --surface: #fff;
+        --canvas: #f4f4f4;
+        --field: #fff;
+        --ud-blue: #00539f;
+        --ud-blue-dark: #003a70;
+        --ud-navy: #002a52;
+        --blue-fill: #00539f;
+        --soft-blue: #edf3fa;
+        --soft-gold: #fff4c2;
+        --accent-ink: #002a52;
+
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    body:has(.calendar-page),
+    .app-shell:has(.calendar-page),
+    .main-content:has(.calendar-page),
+    .main-content > .calendar-page {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .app-shell:has(.calendar-page) .sidebar,
+    .main-content:has(.calendar-page)::before,
+    .calendar-toolbar,
+    .calendar-month-nav > button,
+    .calendar-view-toggle,
+    .calendar-day-filters,
+    .calendar-week-strip,
+    .calendar-week-menu,
+    .calendar-semester-dates,
+    .calendar-delete,
+    .calendar-topic-form,
+    .calendar-create-topic,
+    .calendar-unscheduled > p:not(.calendar-empty),
+    .calendar-week-label-bar input,
+    .calendar-reflection textarea,
+    .calendar-reflection-clear,
+    .calendar-notice button,
+    .calendar-dialog-backdrop {
+        display: none;
+    }
+
+    .calendar-print-only {
+        display: block;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-weight: 400;
+    }
+
+    .calendar-print-only p {
+        margin: 2px 0;
+        font-size: 11pt;
+    }
+
+    .calendar-page .page-header {
+        margin-bottom: 12px;
+    }
+
+    .calendar-month-nav {
+        break-after: avoid;
+    }
+
+    .calendar-page .calendar-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 0;
+    }
+
+    .calendar-layout .calendar-unscheduled {
+        order: 1;
+        align-self: stretch;
+        max-height: none;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    .calendar-grid-wrap {
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    .calendar-page .calendar-grid {
+        min-width: 0 !important;
+        height: auto;
+    }
+
+    .calendar-grid thead {
+        display: table-header-group;
+    }
+
+    .calendar-grid thead th {
+        position: static;
+    }
+
+    .calendar-grid tr {
+        break-inside: avoid;
+    }
+
+    .calendar-page .calendar-grid .calendar-day,
+    .calendar-page .calendar-grid .calendar-day-content,
+    .calendar-grid.is-week
+        .calendar-day-content
+        > .calendar-meeting:only-child {
+        height: auto;
+        overflow: visible;
+    }
+
+    .calendar-grid.is-week .calendar-meeting {
+        min-height: 0;
+    }
+
+    /* On paper every item shows, so "+N more" and its fade aren't needed. */
+    .calendar-grid .calendar-day-more {
+        display: none;
+    }
+
+    .calendar-grid.is-month .calendar-day-content.has-more {
+        mask-image: none;
+    }
+
+    .calendar-grid .calendar-task {
+        overflow: visible;
+    }
+
+    .calendar-grid .calendar-task > span {
+        overflow: visible;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-week-col button,
+    .calendar-topic,
+    .calendar-activity,
+    .calendar-meeting,
+    .calendar-task,
+    .calendar-reflection-questions label {
+        break-inside: avoid;
+    }
+
+    /* Pale course-color fills turn into near-identical light grays on a
+       grayscale printer. On paper, blocks are white with black text and a
+       dark outline; the course color stays only as the thick left stripe,
+       so color printing still shows which course is which. */
+    .calendar-page
+        .calendar-grid-wrap
+        .calendar-grid
+        :is(
+            .calendar-meeting,
+            .calendar-activity,
+            .calendar-topic,
+            .calendar-task
+        ) {
+        border: 1px solid #555;
+        border-left: 5px solid var(--course-color, #000);
+        background: #fff;
+        box-shadow: none;
+        color: #000;
+    }
+
+    .calendar-page .calendar-grid .calendar-activity-icon {
+        stroke: #000;
+    }
+
+    .calendar-reflection fieldset button[aria-pressed="true"] {
+        border: 2px solid var(--ink);
+        background: var(--soft-blue);
+        color: var(--ink);
+        font-weight: 700;
+    }
+
+    .calendar-week-col button small {
+        max-width: none;
+        overflow: visible;
+        white-space: normal;
+    }
+}
